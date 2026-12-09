@@ -1,0 +1,151 @@
+
+.customer-login-page {
+    min-height: 100vh;
+    background: #151218;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.customer-login-card {
+    width: 100%;
+    max-width: 390px;
+    background: #201c24;
+    border: 1px solid #403a47;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.customer-login-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.customer-login-logo svg {
+    color: #b99be9;
+}
+
+.customer-login-card h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.customer-login-card > p {
+    color: #bdb6c5;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.customer-login-card form label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+.customer-login-card form > input,
+.customer-login-password {
+    width: 100%;
+    height: 40px;
+    background: #25212c;
+    border: 1px solid #48414f;
+    border-radius: 6px;
+    color: white;
+}
+
+.customer-login-card form > input {
+    padding: 0 12px;
+    outline: none;
+}
+
+.customer-login-password {
+    display: flex;
+    align-items: center;
+    padding-right: 10px;
+}
+
+.customer-login-password input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    padding: 0 12px;
+}
+
+.customer-login-password button {
+    background: transparent;
+    border: none;
+    color: #c4bdcc;
+    cursor: pointer;
+    display: flex;
+}
+
+.customer-login-card input::placeholder {
+    color: #928a9b;
+}
+
+.customer-login-card input:focus,
+.customer-login-password:focus-within {
+    border-color: #9273c7;
+}
+
+.customer-login-submit {
+    width: 100%;
+    height: 40px;
+    margin-top: 22px;
+    background: #7357ab;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.customer-login-submit:hover {
+    background: #8569bd;
+}
+
+.customer-login-submit:disabled {
+    opacity: 0.7;
+}
+
+.customer-login-error {
+    color: #ffb9c2;
+    background: #48252c;
+    padding: 10px;
+    margin-top: 12px;
+    font-size: 11px;
+    border-radius: 5px;
+}
+
+.customer-login-bottom {
+    text-align: center;
+    margin-top: 22px;
+    color: #bdb6c5;
+    font-size: 11px;
+}
+
+.customer-login-bottom a,
+.customer-back-home {
+    color: #b99be9;
+    text-decoration: none;
+}
+
+.customer-back-home {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 11px;
+}
