@@ -12,11 +12,35 @@ urlpatterns = [
         name="customer-register"
     ),
 
+        path(
+        "verify-email/",
+        views.verify_email_otp,
+        name="verify-email"
+    ),
+
+    path(
+        "resend-email-otp/",
+        views.resend_email_otp,
+        name="resend-email-otp"
+    ),
+
     path(
         "login/",
         views.customer_login,
         name="customer-login"
     ),
+
+    path(
+    "forgot-password/",
+    views.forgot_password,
+    name="forgot-password"
+),
+
+path(
+    "reset-password/<uidb64>/<token>/",
+    views.reset_password,
+    name="reset-password"
+),
 
     path(
         "logout/",

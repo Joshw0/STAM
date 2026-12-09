@@ -19,6 +19,28 @@ if not STAM_ADMIN_EMAIL or not STAM_ADMIN_PASSWORD:
 
 
 
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
+
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", 587))
+
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
+
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    EMAIL_HOST_USER
+)
+
+EMAIL_TIMEOUT = 15
+
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -69,6 +91,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
 ]
 
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.TokenAuthentication",
@@ -76,7 +99,22 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+
+        "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "100/hour",
+        "user": "1000/hour",
+        "register": "5/hour",
+        "verify_email": "10/hour",
+        "resend_email": "5/hour",
+    },
 }
+
+
 
 ROOT_URLCONF = 'stam.urls'
 
@@ -166,27 +204,16 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # STAM EMAIL CONFIGURATION
 # ==========================================
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-        "OPTIONS": {
-            "host": os.getenv("EMAIL_HOST", "smtp.gmail.com"),
-            "port": int(os.getenv("EMAIL_PORT", 587)),
-            "username": os.getenv("EMAIL_HOST_USER"),
-            "password": os.getenv("EMAIL_HOST_PASSWORD"),
-            "use_tls": os.getenv(
-                "EMAIL_USE_TLS", "True"
-            ).lower() == "true",
-        },
-    },
-}
+
 
 DEFAULT_FROM_EMAIL = os.getenv("EMAIL_HOST_USER")
+# Password reset link validity: 30 minutes
+PASSWORD_RESET_TIMEOUT = 1800
 
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
     "http://localhost:5173"
-)
+).rstrip("/")
 
 
 
@@ -194,4 +221,10 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.TokenAuthentication',
     ],
+
+    "DEFAULT_THROTTLE_RATES": {
+    # Preserve your existing rates
+    "password_reset": "5/hour",
+    "password_reset_confirm": "10/hour",
+},
 }

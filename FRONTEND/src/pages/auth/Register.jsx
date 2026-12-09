@@ -101,17 +101,15 @@ function Register() {
 
             if (response.data.success) {
 
-                localStorage.setItem(
-                    "user_token",
-                    response.data.token
+                sessionStorage.setItem(
+                    "stam_verification",
+                    JSON.stringify({
+                        challenge_id: response.data.challenge_id,
+                        email: response.data.email
+                    })
                 );
 
-                localStorage.setItem(
-                    "customer",
-                    JSON.stringify(response.data.user)
-                );
-
-                navigate("/home", { replace: true });
+                navigate("/verify-email");
             }
 
         } catch (error) {

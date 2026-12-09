@@ -18,6 +18,8 @@ import Home from "./pages/Home";
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 import HomeDashboard from "./pages/user/HomeDashboard";
+import VerifyEmail from "./pages/auth/VerifyEmail";
+import ResetPassword from "./pages/auth/ResetPassword";
 
 
 
@@ -73,6 +75,11 @@ function App() {
     />
 
     <Route
+    path="/verify-email"
+    element={<VerifyEmail />}
+/>
+
+    <Route
         path="/login"
         element={<Login />}
     />
@@ -108,6 +115,11 @@ function App() {
         path="*"
         element={<Navigate to="/" replace />}
     />
+
+    <Route
+    path="/reset-password/:uidb64/:token"
+    element={<ResetPassword />}
+/>
 
 </Routes>
 
