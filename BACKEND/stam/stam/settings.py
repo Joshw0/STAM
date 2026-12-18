@@ -226,5 +226,6 @@ REST_FRAMEWORK = {
     # Preserve your existing rates
     "password_reset": "5/hour",
     "password_reset_confirm": "10/hour",
+    "update_verification_email": "5/hour",
 },
 }

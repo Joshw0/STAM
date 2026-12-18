@@ -1,195 +1,349 @@
 
+/* ========================================
+   STAM VERIFY EMAIL PAGE
+======================================== */
+
+.verify-page,
+.verify-page * {
+    box-sizing: border-box;
+}
+
 .verify-page {
+    width: 100%;
     min-height: 100vh;
+    min-height: 100svh;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 24px;
-    background: #15121b;
+
+    padding: clamp(20px, 4vw, 60px);
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(114, 86, 170, 0.18),
+            transparent 55%
+        ),
+        #151218;
+
     color: #e7e0ed;
+
     font-family: "Instrument Sans", Arial, sans-serif;
 }
 
+/* ========================================
+   VERIFY CARD
+======================================== */
+
 .verify-card {
     width: 100%;
-    max-width: 448px;
-    padding: 32px;
-    background: #1d1a23;
-    border: 1px solid #494454;
-    border-radius: 16px;
+    max-width: 490px;
+
+    padding: clamp(28px, 4vw, 44px);
+
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+
+    gap: 28px;
+
+    background: #201c24;
+
+    border: 1px solid #494454;
+    border-radius: 16px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35),
+        0 0 35px rgba(114, 86, 170, 0.06);
 }
+
+/* ========================================
+   HEADER
+======================================== */
 
 .verify-header {
     display: flex;
     flex-direction: column;
     align-items: center;
+
     gap: 22px;
 }
 
 .verify-logo {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    justify-content: center;
+
+    gap: 10px;
+
     color: #e7e0ed;
     text-decoration: none;
-    font-size: 20px;
-    font-weight: 700;
+
+    font-size: clamp(21px, 2vw, 25px);
+    font-weight: 800;
+
+    letter-spacing: 1px;
 }
 
 .verify-logo svg {
-    color: #b5a0e9;
+    color: #b49be7;
 }
 
 .verify-illustration {
-    width: 88px;
-    height: 88px;
-    border-radius: 12px;
+    width: 86px;
+    height: 86px;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #b5a0e9;
-    background: #37333d;
-    border: 1px solid #494454;
+
+    border-radius: 18px;
+
+    background: rgba(114, 86, 170, 0.15);
+
+    border: 1px solid #514762;
+
+    color: #b49be7;
 }
 
+/* ========================================
+   CONTENT
+======================================== */
+
 .verify-content {
+    width: 100%;
+
     display: flex;
     flex-direction: column;
-    gap: 23px;
+
+    gap: 24px;
 }
 
 .verify-content h1 {
-    font-size: 29px;
+    margin: 0;
+
+    color: #f1ebf8;
+
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 700;
+
     text-align: center;
-    font-weight: 600;
-    letter-spacing: -.5px;
+    letter-spacing: -0.5px;
 }
 
 .verify-description {
-    color: #cbc3d7;
-    font-size: 14px;
-    line-height: 1.7;
+    margin: 0;
+
+    color: #bdb5c9;
+
+    font-size: clamp(13px, 1.2vw, 15px);
+    line-height: 1.8;
+
     text-align: center;
 }
 
 .verify-description strong {
     display: inline-block;
+
+    margin-top: 4px;
+
     color: #e7e0ed;
+
     font-family: monospace;
+    font-size: 14px;
+
     overflow-wrap: anywhere;
 }
 
-/* OTP INPUTS */
+/* ========================================
+   OTP INPUTS
+======================================== */
 
 .otp-inputs {
+    width: 100%;
+
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
+
+    gap: clamp(7px, 2vw, 12px);
 }
 
 .otp-inputs input {
     width: 100%;
     min-width: 0;
-    height: 58px;
-    background: #211e27;
+
+    height: clamp(50px, 6vw, 62px);
+
+    background: #18151d;
+
     border: 1px solid #494454;
-    border-radius: 8px;
-    color: #e7e0ed;
+    border-radius: 9px;
+
+    color: #f1ebf8;
+
     font-family: monospace;
-    font-size: 23px;
-    font-weight: 600;
+    font-size: clamp(19px, 2.5vw, 25px);
+    font-weight: 700;
+
     text-align: center;
+
     outline: none;
-    transition: border-color .12s, box-shadow .12s;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
 }
 
 .otp-inputs input:focus {
-    border-color: #b5a0e9;
-    box-shadow: 0 0 0 2px rgba(181,160,233,.15);
+    background: #211c2a;
+
+    border-color: #b49be7;
+
+    box-shadow: 0 0 0 3px rgba(180, 155, 231, 0.12);
 }
 
-/* MESSAGES */
+/* ========================================
+   MESSAGES
+======================================== */
 
 .verify-error,
 .verify-success {
+    margin: 0;
+
     text-align: center;
-    font-size: 12px;
-    line-height: 1.5;
+
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .verify-error {
-    color: #ffb4ab;
+    color: #ff9f9f;
 }
 
 .verify-success {
     color: #6ee7b7;
 }
 
-/* TIMER */
+/* ========================================
+   TIMER & RESEND
+======================================== */
 
 .verify-timer-row {
+    width: 100%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+
+    gap: 12px;
 }
 
 .verify-timer-row p {
-    font-size: 12px;
-    color: #cbc3d7;
+    margin: 0;
+
+    color: #bdb5c9;
+
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .verify-timer-row strong {
-    color: #e7e0ed;
+    color: #f1ebf8;
+
     font-family: monospace;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .verify-timer-row button {
-    border: none;
+    flex-shrink: 0;
+
+    padding: 5px 0;
+
     background: transparent;
-    color: #b5a0e9;
+    border: none;
+
+    color: #b49be7;
+
+    font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+
     cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.verify-timer-row button:hover:not(:disabled) {
+    color: #d1bfff;
 }
 
 .verify-timer-row button:disabled {
-    color: #958ea0;
+    color: #898293;
     cursor: not-allowed;
 }
 
-/* VERIFY BUTTON */
+/* ========================================
+   VERIFY BUTTON
+======================================== */
 
 .verify-submit {
     width: 100%;
-    height: 46px;
-    background: #665396;
-    color: white;
+    min-height: 53px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 20px;
+
+    background: #7256aa;
+
     border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: 9px;
+
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
     cursor: pointer;
-    transition: opacity .2s, background .2s;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
 }
 
-.verify-submit:hover {
-    background: #806cb1;
+.verify-submit:hover:not(:disabled) {
+    background: #8068b5;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 20px rgba(114, 86, 170, 0.25);
+}
+
+.verify-submit:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .verify-submit:disabled {
-    opacity: .45;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
+/* ========================================
+   LOADING SPINNER
+======================================== */
+
 .verify-spinner {
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 7px;
+    flex-shrink: 0;
+
+    margin-right: 9px;
+
     animation: verify-spin 1s linear infinite;
 }
 
@@ -199,63 +353,138 @@
     }
 }
 
-/* SUCCESS */
+/* ========================================
+   SUCCESS SCREEN
+======================================== */
 
 .verify-success-screen {
+    width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    gap: 18px;
+
+    padding: 12px 0;
+
     text-align: center;
-    gap: 15px;
-    padding: 15px 0;
 }
 
-.verify-success-screen svg {
+.verify-success-screen > svg {
+    width: 60px;
+    height: 60px;
+
     color: #6ee7b7;
 }
 
 .verify-success-screen h2 {
-    font-size: 25px;
+    margin: 0;
+
+    color: #f1ebf8;
+
+    font-size: clamp(23px, 2.5vw, 28px);
+    font-weight: 700;
 }
 
 .verify-success-screen p {
-    color: #cbc3d7;
-    font-size: 13px;
-    line-height: 1.6;
+    max-width: 360px;
+
+    margin: 0;
+
+    color: #bdb5c9;
+
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-/* FOOTER */
+/* ========================================
+   FOOTER
+======================================== */
 
 .verify-footer {
-    border-top: 1px solid #494454;
-    padding-top: 20px;
+    padding-top: 22px;
+
+    border-top: 1px solid #393440;
+
     text-align: center;
 }
 
 .verify-footer a {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    color: #cbc3d7;
+    justify-content: center;
+
+    gap: 8px;
+
+    color: #bdb5c9;
+
     text-decoration: none;
-    font-size: 13px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: color 0.2s ease;
 }
 
 .verify-footer a:hover {
-    color: #b5a0e9;
+    color: #b49be7;
 }
 
-/* RESPONSIVE */
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 768px) {
+
+    .verify-page {
+        padding: 28px 22px;
+    }
+
+    .verify-card {
+        max-width: 460px;
+
+        padding: 32px 28px;
+
+        gap: 25px;
+    }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 480px) {
 
     .verify-page {
-        padding: 15px;
+        padding: 18px 14px;
     }
 
     .verify-card {
-        padding: 23px 18px;
-        gap: 20px;
+        padding: 26px 20px;
+
+        gap: 23px;
+
+        border-radius: 13px;
+    }
+
+    .verify-header {
+        gap: 19px;
+    }
+
+    .verify-illustration {
+        width: 72px;
+        height: 72px;
+    }
+
+    .verify-illustration svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .verify-content {
+        gap: 21px;
     }
 
     .verify-content h1 {
@@ -263,16 +492,148 @@
     }
 
     .otp-inputs {
-        gap: 6px;
+        gap: 7px;
     }
 
     .otp-inputs input {
         height: 49px;
         font-size: 20px;
+        border-radius: 7px;
     }
 
     .verify-timer-row p,
     .verify-timer-row button {
         font-size: 11px;
     }
+
+    .verify-submit {
+        min-height: 50px;
+    }
+
+    .verify-footer {
+        padding-top: 19px;
+    }
+
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+
+    .verify-page {
+        padding: 12px;
+    }
+
+    .verify-card {
+        padding: 23px 15px;
+        gap: 20px;
+    }
+
+    .verify-content h1 {
+        font-size: 22px;
+    }
+
+    .verify-description {
+        font-size: 12px;
+    }
+
+    .otp-inputs {
+        gap: 5px;
+    }
+
+    .otp-inputs input {
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .verify-timer-row {
+        gap: 6px;
+    }
+
+    .verify-timer-row p,
+    .verify-timer-row button {
+        font-size: 10px;
+    }
+
+}
+
+
+.verify-email-section {
+    width: 100%;
+    text-align: center;
+}
+
+.verify-update-email-btn {
+    background: transparent;
+    border: none;
+    color: #b5a0e9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+    text-decoration: underline;
+}
+
+.verify-email-edit-form {
+    margin-top: 18px;
+    padding: 16px;
+    background: #211e27;
+    border: 1px solid #494454;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.verify-email-edit-form label {
+    display: block;
+    color: #cbc3d7;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.verify-email-edit-form input {
+    background: #151218;
+    border: 1px solid #494454;
+    color: #fff;
+    padding: 11px;
+}
+
+.verify-email-edit-form input:focus {
+    background: #151218;
+    color: #fff;
+    border-color: #b5a0e9;
+    box-shadow: 0 0 0 3px rgba(181, 160, 233, 0.15);
+}
+
+.verify-email-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.verify-email-edit-actions button {
+    padding: 9px 13px;
+    border-radius: 6px;
+    border: 1px solid #494454;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.verify-email-edit-actions button:first-child {
+    background: transparent;
+    color: #cbc3d7;
+}
+
+.verify-email-edit-actions button:last-child {
+    background: #8b6bd6;
+    color: white;
+    border-color: #8b6bd6;
+}
+
+.verify-email-edit-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

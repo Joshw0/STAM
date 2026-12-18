@@ -130,14 +130,19 @@ def create_verification_otp(user):
     return challenge
 
 
-def resend_verification_otp(challenge):
+
+def resend_verification_otp(challenge, force=False):
 
     now = timezone.now()
 
     if challenge.locked_until and now < challenge.locked_until:
-        raise ValueError("Too many verification attempts. Try again later.")
+        raise ValueError(
+            "Too many verification attempts. Try again later."
+        )
 
-    if (
+    # Normal resend must respect the cooldown.
+    # Email correction can bypass only this cooldown.
+    if not force and (
         now - challenge.last_sent_at
     ).total_seconds() < OTP_RESEND_COOLDOWN_SECONDS:
 
@@ -150,12 +155,10 @@ def resend_verification_otp(challenge):
     ) > timedelta(minutes=OTP_RESEND_WINDOW_MINUTES)
 
     if window_expired:
-
         challenge.resend_count = 0
         challenge.resend_window_started_at = now
 
     if challenge.resend_count >= OTP_MAX_RESENDS:
-
         raise ValueError(
             "Maximum resend limit reached. Try again later."
         )
@@ -178,3 +181,4 @@ def resend_verification_otp(challenge):
     send_verification_email(challenge.user, otp)
 
     return challenge
+

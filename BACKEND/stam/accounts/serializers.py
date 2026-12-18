@@ -162,11 +162,23 @@ class CustomerLoginSerializer(serializers.Serializer):
     )
 
 
+
+from django.contrib.auth import get_user_model
+from django.db import transaction
+
+from rest_framework import serializers
+
+from .models import CustomerProfile
+
+
+User = get_user_model()
+
+
 class CustomerProfileSerializer(serializers.ModelSerializer):
 
     username = serializers.CharField(
         source="user.username",
-        read_only=True
+        required=False
     )
 
     email = serializers.EmailField(
@@ -174,16 +186,124 @@ class CustomerProfileSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    profile_image = serializers.ImageField(
+        required=False,
+        allow_null=True
+    )
+
     class Meta:
+
         model = CustomerProfile
+
         fields = [
             "id",
             "full_name",
             "username",
             "email",
+            "profile_image",
             "terms_accepted",
-            "created_at"
+            "created_at",
         ]
+
+        read_only_fields = [
+            "id",
+            "email",
+            "terms_accepted",
+            "created_at",
+        ]
+
+    # Full name validation
+    def validate_full_name(self, value):
+
+        value = value.strip()
+
+        if len(value) < 2:
+            raise serializers.ValidationError(
+                "Full name must contain at least 2 characters."
+            )
+
+        if len(value) > 150:
+            raise serializers.ValidationError(
+                "Full name cannot exceed 150 characters."
+            )
+
+        return value
+
+    # Username validation
+    def validate_username(self, value):
+
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+                "Username cannot be empty."
+            )
+
+        username_field = User._meta.get_field("username")
+
+        if len(value) > username_field.max_length:
+            raise serializers.ValidationError(
+                f"Username cannot exceed {username_field.max_length} characters."
+            )
+
+        # Apply the User model's username validators
+        username_field.run_validators(value)
+
+        current_user = self.instance.user
+
+        # Check whether username already exists
+        username_exists = User.objects.filter(
+            username__iexact=value
+        ).exclude(
+            pk=current_user.pk
+        ).exists()
+
+        if username_exists:
+            raise serializers.ValidationError(
+                "This username is already taken."
+            )
+
+        return value
+
+    # Profile image validation
+    def validate_profile_image(self, value):
+
+        if value is None:
+            return value
+
+        # Maximum image size: 5 MB
+        max_size = 5 * 1024 * 1024
+
+        if value.size > max_size:
+            raise serializers.ValidationError(
+                "Profile image must be smaller than 5 MB."
+            )
+
+        return value
+
+    # Custom update method
+    @transaction.atomic
+    def update(self, instance, validated_data):
+
+        user_data = validated_data.pop("user", {})
+
+        # Update username
+        if "username" in user_data:
+
+            instance.user.username = user_data["username"]
+
+            instance.user.save(
+                update_fields=["username"]
+            )
+
+        # Update CustomerProfile fields
+        for attr, value in validated_data.items():
+
+            setattr(instance, attr, value)
+
+        instance.save()
+
+        return instance
 
 
 
@@ -235,3 +355,14 @@ class ResetPasswordSerializer(serializers.Serializer):
             })
 
         return attrs
+
+
+
+class UpdateVerificationEmailSerializer(serializers.Serializer):
+
+    challenge_id = serializers.CharField()
+
+    email = serializers.EmailField()
+
+    def validate_email(self, value):
+        return value.strip().lower()

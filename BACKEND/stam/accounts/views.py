@@ -27,7 +27,8 @@ from .serializers import (
     VerifyEmailOTPSerializer,
     ResendEmailOTPSerializer,
     CustomerLoginSerializer,
-    CustomerProfileSerializer
+    CustomerProfileSerializer,
+    UpdateVerificationEmailSerializer
 )
 
 from .models import CustomerProfile,EmailVerificationOTP
@@ -44,6 +45,11 @@ from .utils.email_otp import (
     resend_verification_otp
 )
 
+from accounts.utils.account_moderation import (
+    get_customer_suspension_message
+)
+
+
 
 
 
@@ -54,10 +60,14 @@ def admin_login(request):
 
     email = request.data.get("email", "").strip().lower()
     password = request.data.get("password", "")
+    remember_me = request.data.get("remember_me", False)
 
     if not email or not password:
         return Response(
-            {"success": False, "message": "Email and password are required"},
+            {
+                "success": False,
+                "message": "Email and password are required"
+            },
             status=status.HTTP_400_BAD_REQUEST
         )
 
@@ -80,10 +90,15 @@ def admin_login(request):
             status=status.HTTP_401_UNAUTHORIZED
         )
 
-    # Generate signed admin token
+    # Token expiry
+    if remember_me is True or str(remember_me).lower() == "true":
+        expiry_seconds = 60 * 60 * 24 * 7  # 7 days
+    else:
+        expiry_seconds = 60 * 60 * 24  # 24 hours
+
     payload = {
-        "email": settings.STAM_ADMIN_EMAIL,
-        "exp": int(time.time()) + (60 * 60 * 12),
+        "email": settings.STAM_ADMIN_EMAIL.strip().lower(),
+        "exp": int(time.time()) + expiry_seconds,
         "jti": secrets.token_hex(16)
     }
 
@@ -98,6 +113,7 @@ def admin_login(request):
             "success": True,
             "message": "Admin login successful",
             "token": token,
+            "expires_in": expiry_seconds,
             "admin": {
                 "email": settings.STAM_ADMIN_EMAIL,
                 "role": "Administrator"
@@ -105,6 +121,7 @@ def admin_login(request):
         },
         status=status.HTTP_200_OK
     )
+
 
 
 @api_view(["GET"])
@@ -403,7 +420,141 @@ def resend_email_otp(request):
 resend_email_otp.throttle_scope = "resend_email"
 
 
+
+
+@api_view(["POST"])
+@authentication_classes([])
+@throttle_classes([ScopedRateThrottle])
+@permission_classes([AllowAny])
+def update_verification_email(request):
+
+    serializer = UpdateVerificationEmailSerializer(
+        data=request.data
+    )
+
+    if not serializer.is_valid():
+        return Response(
+            {
+                "success": False,
+                "errors": serializer.errors
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    challenge_id = serializer.validated_data["challenge_id"]
+    new_email = serializer.validated_data["email"]
+
+    try:
+
+        with transaction.atomic():
+
+            try:
+                challenge = (
+                    EmailVerificationOTP.objects
+                    .select_for_update()
+                    .select_related("user")
+                    .get(challenge_id=challenge_id)
+                )
+
+            except EmailVerificationOTP.DoesNotExist:
+
+                return Response(
+                    {
+                        "success": False,
+                        "message": "Invalid verification request."
+                    },
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+
+            user = challenge.user
+
+            if user.is_active:
+
+                return Response(
+                    {
+                        "success": False,
+                        "message": "Email is already verified."
+                    },
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+
+            if user.email.lower() == new_email.lower():
+
+                return Response(
+                    {
+                        "success": False,
+                        "message": "This is already your registered email."
+                    },
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+
+            email_exists = User.objects.filter(
+                email__iexact=new_email
+            ).exclude(
+                pk=user.pk
+            ).exists()
+
+            if email_exists:
+
+                return Response(
+                    {
+                        "success": False,
+                        "message": "This email is already registered."
+                    },
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+
+            # Update the pending user's email
+            user.email = new_email
+            user.save(update_fields=["email"])
+
+            # Generate and send a fresh OTP
+            challenge = resend_verification_otp(
+                challenge,
+                force=True
+            )
+
+        return Response(
+            {
+                "success": True,
+                "message": "Email updated successfully. A new OTP has been sent.",
+                "email": user.email,
+                "expires_in": 105,
+                "resend_cooldown": 30
+            },
+            status=status.HTTP_200_OK
+        )
+
+    except ValueError as error:
+
+        return Response(
+            {
+                "success": False,
+                "message": str(error)
+            },
+            status=status.HTTP_429_TOO_MANY_REQUESTS
+        )
+
+    except Exception as error:
+
+        print("UPDATE VERIFICATION EMAIL ERROR:", str(error))
+
+        return Response(
+            {
+                "success": False,
+                "message": "Unable to update email. Please try again."
+            },
+            status=status.HTTP_503_SERVICE_UNAVAILABLE
+        )
+
+
+update_verification_email.throttle_scope = "update_verification_email"
+
+
+
+
 # CUSTOMER LOGIN
+
 @api_view(["POST"])
 @authentication_classes([])
 @permission_classes([AllowAny])
@@ -420,12 +571,19 @@ def customer_login(request):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-    email = serializer.validated_data["email"].strip()
+    email = serializer.validated_data["email"].strip().lower()
     password = serializer.validated_data["password"]
 
-    try:
-        user_record = User.objects.get(email__iexact=email)
-    except User.DoesNotExist:
+    # 1. Find customer account
+    user_record = User.objects.filter(
+        email__iexact=email,
+        is_staff=False,
+        is_superuser=False
+    ).select_related(
+        "admin_account_state"
+    ).first()
+
+    if not user_record:
         return Response(
             {
                 "success": False,
@@ -434,13 +592,34 @@ def customer_login(request):
             status=status.HTTP_401_UNAUTHORIZED
         )
 
+    # 2. Check whether account is deactivated
+    suspension = get_customer_suspension_message(user_record)
+
+    if suspension:
+        return Response(
+            suspension,
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    # 3. Check email verification
+    if not user_record.is_active:
+        return Response(
+            {
+                "success": False,
+                "code": "EMAIL_NOT_VERIFIED",
+                "message": "Please verify your email before logging in."
+            },
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    # 4. Authenticate customer password
     user = authenticate(
         request,
         username=user_record.username,
         password=password
     )
 
-    if user is None or not user.is_active:
+    if user is None:
         return Response(
             {
                 "success": False,
@@ -449,28 +628,11 @@ def customer_login(request):
             status=status.HTTP_401_UNAUTHORIZED
         )
 
-    if not user.is_active:
-        return Response(
-            {
-                "success": False,
-                "message": "Please verify your email before logging in."
-            },
-            status=status.HTTP_403_FORBIDDEN
-    )
-
-    # Customer login must not be used by admin accounts
-    if user.is_staff or user.is_superuser:
-        return Response(
-            {
-                "success": False,
-                "message": "Please use the administrator login."
-            },
-            status=status.HTTP_403_FORBIDDEN
-        )
-
+    # 5. Generate or retrieve authentication token
     token, created = Token.objects.get_or_create(user=user)
 
-    profile = CustomerProfile.objects.filter(user=user).first()
+    # 6. Get customer profile
+    profile = getattr(user, "customer_profile", None)
 
     return Response(
         {
@@ -479,15 +641,16 @@ def customer_login(request):
             "token": token.key,
             "user": {
                 "id": user.id,
+                "username": user.username,
+                "email": user.email,
                 "full_name": (
                     profile.full_name if profile else user.get_full_name()
-                ),
-                "username": user.username,
-                "email": user.email
+                )
             }
         },
         status=status.HTTP_200_OK
     )
+
 
 
 # CUSTOMER LOGOUT
@@ -506,36 +669,210 @@ def customer_logout(request):
     )
 
 
-# CUSTOMER PROFILE
-@api_view(["GET"])
+
+
+@api_view(["GET", "PATCH"])
 @permission_classes([IsAuthenticated])
 def customer_profile(request):
 
-    if request.user.is_staff or request.user.is_superuser:
+    user = request.user
+
+    # Customer-only access
+    if user.is_staff or user.is_superuser:
         return Response(
-            {"success": False, "message": "Customer access only."},
+            {
+                "success": False,
+                "message": "Customer access only."
+            },
             status=status.HTTP_403_FORBIDDEN
         )
 
     profile, created = CustomerProfile.objects.get_or_create(
-        user=request.user,
+        user=user,
         defaults={
-            "full_name": request.user.get_full_name() or request.user.username
+            "full_name": user.get_full_name() or user.username
         }
     )
 
-    serializer = CustomerProfileSerializer(profile)
+    # GET: Fetch profile
+    if request.method == "GET":
+
+        serializer = CustomerProfileSerializer(profile)
+
+        return Response(
+            {
+                "success": True,
+                "user": serializer.data
+            },
+            status=status.HTTP_200_OK
+        )
+
+    # PATCH: Update profile
+    serializer = CustomerProfileSerializer(
+        profile,
+        data=request.data,
+        partial=True
+    )
+
+    if serializer.is_valid():
+
+        serializer.save()
+
+        return Response(
+            {
+                "success": True,
+                "message": "Profile updated successfully.",
+                "user": serializer.data
+            },
+            status=status.HTTP_200_OK
+        )
+
+    return Response(
+        {
+            "success": False,
+            "errors": serializer.errors
+        },
+        status=status.HTTP_400_BAD_REQUEST
+    )
+
+
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework.authtoken.models import Token
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.response import Response
+from rest_framework import status
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def customer_change_password(request):
+
+    user = request.user
+
+    # Customer-only access
+    if user.is_staff or user.is_superuser:
+        return Response(
+            {
+                "success": False,
+                "message": "Customer access only."
+            },
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    current_password = request.data.get("current_password", "")
+    new_password = request.data.get("new_password", "")
+    confirm_password = request.data.get("confirm_password", "")
+
+    # Required fields
+    if not current_password or not new_password or not confirm_password:
+        return Response(
+            {
+                "success": False,
+                "message": "All password fields are required."
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Check current password
+    if not user.check_password(current_password):
+        return Response(
+            {
+                "success": False,
+                "errors": {
+                    "current_password": [
+                        "Current password is incorrect."
+                    ]
+                }
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Check confirmation
+    if new_password != confirm_password:
+        return Response(
+            {
+                "success": False,
+                "errors": {
+                    "confirm_password": [
+                        "New passwords do not match."
+                    ]
+                }
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # New password requirements from your design
+    if len(new_password) < 8:
+        return Response(
+            {
+                "success": False,
+                "message": "Password must contain at least 8 characters."
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    if not any(char.isupper() for char in new_password):
+        return Response(
+            {
+                "success": False,
+                "message": "Password must contain at least one uppercase letter."
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    if not any(char.islower() for char in new_password):
+        return Response(
+            {
+                "success": False,
+                "message": "Password must contain at least one lowercase letter."
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    if not any(not char.isalnum() for char in new_password) and not any(
+        char.isdigit() for char in new_password
+    ):
+        return Response(
+            {
+                "success": False,
+                "message": "Password must contain at least one number or symbol."
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Django configured password validators
+    try:
+        validate_password(new_password, user=user)
+    except DjangoValidationError as error:
+        return Response(
+            {
+                "success": False,
+                "errors": {
+                    "new_password": error.messages
+                }
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Save new password securely
+    user.set_password(new_password)
+    user.save(update_fields=["password"])
+
+    # Rotate DRF token: old token becomes invalid
+    Token.objects.filter(user=user).delete()
+    new_token = Token.objects.create(user=user)
 
     return Response(
         {
             "success": True,
-            "user": serializer.data
+            "message": "Password changed successfully.",
+            "token": new_token.key
         },
         status=status.HTTP_200_OK
     )
-
-
-
 
 
 

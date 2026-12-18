@@ -43,7 +43,8 @@ function AdminLogin() {
                 "/accounts/admin/login/",
                 {
                     email: email.trim(),
-                    password: password
+                    password: password,
+                    remember_me: rememberMe
                 }
             );
 
@@ -55,16 +56,14 @@ function AdminLogin() {
 
                 const token = response.data.token;
 
-                // Store admin authentication token
+                // Store token based on Remember Me
                 if (rememberMe) {
                     localStorage.setItem("admin_token", token);
                 } else {
                     sessionStorage.setItem("admin_token", token);
                 }
 
-                navigate("/admin/dashboard", {
-                    replace: true
-                });
+                navigate("/admin", { replace: true });
 
             } else {
                 setError(
@@ -91,12 +90,9 @@ function AdminLogin() {
     return (
         <div className="admin-login-page">
 
-            {/* Main Container */}
-
             <div className="container-fluid admin-login-container">
 
                 {/* Header */}
-
                 <header className="admin-header">
 
                     <div className="admin-header-brand">
@@ -121,19 +117,14 @@ function AdminLogin() {
                 </header>
 
                 {/* Login Card */}
-
                 <main className="admin-login-main">
 
                     <div className="admin-login-card">
-
-                        {/* Card Branding */}
 
                         <div className="login-brand">
                             <Gamepad2 size={12} />
                             <span>STAM MARKETPLACE CONSOLE</span>
                         </div>
-
-                        {/* Heading */}
 
                         <h1>Administrator Login</h1>
 
@@ -144,11 +135,9 @@ function AdminLogin() {
                         </p>
 
                         {/* Login Form */}
-
                         <form onSubmit={handleLogin}>
 
                             {/* Email */}
-
                             <div className="mb-3 form-group">
 
                                 <label htmlFor="admin-email">
@@ -171,7 +160,6 @@ function AdminLogin() {
                             </div>
 
                             {/* Password */}
-
                             <div className="mb-3 form-group">
 
                                 <label htmlFor="admin-password">
@@ -221,7 +209,6 @@ function AdminLogin() {
                             </div>
 
                             {/* Login Options */}
-
                             <div className="login-options">
 
                                 <label className="remember-option">
@@ -248,7 +235,6 @@ function AdminLogin() {
                             </div>
 
                             {/* Error Message */}
-
                             {error && (
                                 <div
                                     className="login-error"
@@ -259,7 +245,6 @@ function AdminLogin() {
                             )}
 
                             {/* Submit Button */}
-
                             <button
                                 type="submit"
                                 className="btn login-submit"
@@ -286,7 +271,6 @@ function AdminLogin() {
                         </form>
 
                         {/* Card Footer */}
-
                         <div className="login-footer">
 
                             <span>
@@ -304,7 +288,6 @@ function AdminLogin() {
                 </main>
 
                 {/* Page Footer */}
-
                 <footer className="admin-page-footer">
                     © 2026 STAM Digital Marketplace · Internal Operations
                 </footer>

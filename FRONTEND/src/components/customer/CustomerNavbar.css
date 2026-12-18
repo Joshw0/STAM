@@ -1,0 +1,436 @@
+/* Shared layout tokens: reuse these in page sections so every page lines up
+   with the navbar (same max width + same side gutters). */
+:root {
+    --stam-container-max: 1440px;
+    --stam-gutter: 5%;
+}
+
+.stam-navbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(29, 26, 35, 0.96);
+    border-bottom: 1px solid #38313f;
+    color: #e7e0ed;
+    backdrop-filter: blur(14px);
+}
+
+.stam-navbar-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--stam-container-max);
+    min-height: 80px;
+    margin: 0 auto;
+    padding: 0 var(--stam-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Keyboard focus (uses the existing accent colour) */
+
+.stam-navbar a:focus-visible,
+.stam-navbar button:focus-visible {
+    outline: 2px solid #b5a0e9;
+    outline-offset: 2px;
+}
+
+/* Logo */
+
+.stam-logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    line-height: 0;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.stam-logo:hover {
+    opacity: 0.88;
+}
+
+.stam-logo img {
+    display: block;
+    height: 48px;
+    width: auto;            /* keeps the logo's 420:112 proportions */
+    aspect-ratio: 420 / 112;
+    max-width: none;
+    user-select: none;
+}
+
+/* Desktop Navigation */
+
+.stam-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.stam-nav-links a {
+    color: #aaa2b5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.stam-nav-links a:hover,
+.stam-nav-links a.active {
+    color: #b5a0e9;
+}
+
+/* Right Actions */
+
+.stam-navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+/* Search */
+
+.stam-search {
+    box-sizing: border-box;
+    flex: 0 1 210px;
+    width: 210px;
+    min-width: 120px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    margin: 0;
+    background: #211e27;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    color: #aaa2b5;
+    transition: border-color 0.2s;
+}
+
+.stam-search svg,
+.stam-mobile-search svg {
+    flex-shrink: 0;
+}
+
+.stam-search:focus-within,
+.stam-mobile-search:focus-within {
+    border-color: #b5a0e9;
+}
+
+.stam-search input,
+.stam-mobile-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #e7e0ed;
+    font-size: 13px;
+}
+
+.stam-search input::placeholder,
+.stam-mobile-search input::placeholder {
+    color: #898293;
+}
+
+/* Cart */
+
+.stam-cart-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #d3cbdc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.stam-cart-btn:hover {
+    color: #b5a0e9;
+}
+
+/* Profile */
+
+.stam-profile-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.stam-profile-btn {
+    box-sizing: border-box;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px 0 5px;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    background: #211e27;
+    color: #e7e0ed;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.stam-profile-btn:hover,
+.stam-profile-btn[aria-expanded="true"] {
+    border-color: #b5a0e9;
+}
+
+.stam-profile-avatar {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #3b334b;
+    color: #c9b9f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stam-profile-name {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stam-profile-chevron {
+    flex-shrink: 0;
+    color: #aaa2b5;
+    transition: transform 0.2s;
+}
+
+.stam-profile-chevron.open {
+    transform: rotate(180deg);
+}
+
+/* Dropdown (self-contained so it does not depend on Bootstrap's JS/Popper) */
+
+.stam-navbar .stam-profile-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    z-index: 1001;
+    box-sizing: border-box;
+    min-width: 190px;
+    margin: 0;
+    padding: 7px;
+    list-style: none;
+    background: #211e27;
+    border: 1px solid #494454;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.stam-navbar .stam-profile-dropdown.show {
+    display: block;
+}
+
+.stam-profile-dropdown .dropdown-item {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    background: transparent;
+    color: #d3cbdc;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.stam-profile-dropdown .dropdown-item:hover {
+    background: #383044;
+    color: #c5b3f2;
+}
+
+.stam-profile-dropdown .dropdown-divider {
+    margin: 6px 0;
+    border-color: #494454;
+}
+
+.stam-profile-dropdown .stam-logout-item {
+    border: none;
+    color: #ff8c8c;
+    text-align: left;
+}
+
+.stam-profile-dropdown .stam-logout-item:hover {
+    background: #422b34;
+    color: #ffaaaa;
+}
+
+.stam-profile-dropdown .stam-logout-item:disabled,
+.stam-mobile-logout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile Menu Button */
+
+.stam-mobile-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #e7e0ed;
+    cursor: pointer;
+}
+
+/* Mobile Navigation */
+
+.stam-mobile-menu {
+    display: none;
+    box-sizing: border-box;
+    padding: 15px var(--stam-gutter) 22px;
+    background: #1d1a23;
+    border-top: 1px solid #38313f;
+}
+
+.stam-mobile-search {
+    box-sizing: border-box;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    margin: 0 0 15px;
+    background: #211e27;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    color: #aaa2b5;
+    transition: border-color 0.2s;
+}
+
+.stam-mobile-menu > a {
+    box-sizing: border-box;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    color: #aaa2b5;
+    text-decoration: none;
+    border-bottom: 1px solid #38313f;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stam-mobile-menu > a.active,
+.stam-mobile-menu > a:hover {
+    color: #b5a0e9;
+}
+
+.stam-mobile-logout {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 15px;
+    padding: 0 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid #713b48;
+    border-radius: 6px;
+    background: #38232b;
+    color: #ffaaaa;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Responsive */
+
+/* Laptop: free up room so nothing wraps or overflows */
+@media (max-width: 1200px) {
+    .stam-navbar-container {
+        gap: 20px;
+    }
+
+    .stam-nav-links {
+        gap: 18px;
+    }
+
+    .stam-search {
+        flex-basis: 170px;
+        width: 170px;
+    }
+
+    .stam-profile-name {
+        display: none;
+    }
+
+    .stam-profile-btn {
+        padding: 0 9px 0 5px;
+    }
+}
+
+/* Tablet + mobile: collapse into the menu */
+@media (max-width: 1024px) {
+    .stam-nav-links,
+    .stam-search,
+    .stam-navbar-actions > .dropdown {
+        display: none;
+    }
+
+    .stam-mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stam-mobile-menu {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 70px);
+        max-height: calc(100dvh - 70px);
+        overflow-y: auto;
+    }
+
+    .stam-navbar-container {
+        min-height: 70px;
+    }
+
+    .stam-navbar-actions {
+        gap: 6px;
+    }
+
+    .stam-logo img {
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --stam-gutter: 18px;
+    }
+
+    .stam-navbar-container {
+        gap: 12px;
+    }
+
+    .stam-logo img {
+        height: 34px;
+    }
+}

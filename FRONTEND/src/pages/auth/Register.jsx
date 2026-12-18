@@ -6,7 +6,10 @@ import {
     Gamepad2,
     Eye,
     EyeOff,
-    Loader2
+    Loader2,
+    ShieldCheck,
+    ArrowRight,
+    Sparkles
 } from "lucide-react";
 
 import customerApi from "../../services/customerApi";
@@ -32,6 +35,7 @@ function Register() {
     const [errors, setErrors] = useState({});
     const [generalError, setGeneralError] = useState("");
 
+    // HANDLE INPUT CHANGES
     const handleChange = (e) => {
 
         const { name, value, type, checked } = e.target;
@@ -49,6 +53,8 @@ function Register() {
         setGeneralError("");
     };
 
+
+    // PASSWORD STRENGTH
     const getPasswordStrength = () => {
 
         const password = formData.password;
@@ -69,6 +75,23 @@ function Register() {
         return "Strong";
     };
 
+
+    // FIELD ERROR HANDLER
+    const fieldError = (field) => {
+
+        const error = errors[field];
+
+        if (!error) return null;
+
+        return (
+            <small className="register-error" role="alert">
+                {Array.isArray(error) ? error[0] : error}
+            </small>
+        );
+    };
+
+
+    // REGISTRATION FUNCTION
     const handleSubmit = async (e) => {
 
         e.preventDefault();
@@ -77,16 +100,20 @@ function Register() {
         setGeneralError("");
 
         if (formData.password !== formData.confirm_password) {
+
             setErrors({
                 confirm_password: "Passwords do not match."
             });
+
             return;
         }
 
         if (!formData.terms_accepted) {
+
             setErrors({
                 terms_accepted: "Please accept the terms."
             });
+
             return;
         }
 
@@ -110,6 +137,14 @@ function Register() {
                 );
 
                 navigate("/verify-email");
+
+            } else {
+
+                setGeneralError(
+                    response.data.message ||
+                    "Registration could not be completed."
+                );
+
             }
 
         } catch (error) {
@@ -126,6 +161,7 @@ function Register() {
                     data?.message ||
                     "Registration failed. Please try again."
                 );
+
             }
 
         } finally {
@@ -135,65 +171,127 @@ function Register() {
         }
     };
 
+
     const strength = getPasswordStrength();
 
-    const fieldError = (field) => {
-        const error = errors[field];
-
-        if (!error) return null;
-
-        return (
-            <small className="register-error">
-                {Array.isArray(error) ? error[0] : error}
-            </small>
-        );
-    };
 
     return (
 
         <div className="register-page">
 
+            {/* BACKGROUND GLOW */}
+
+            <div className="register-glow register-glow-one"></div>
+            <div className="register-glow register-glow-two"></div>
+
+
             <div className="register-container">
 
-                {/* LEFT PANEL */}
+                {/* =================================
+                    LEFT VISUAL PANEL
+                ================================= */}
 
                 <section className="register-visual">
 
+                    {/* LOGO */}
+
                     <Link to="/" className="register-logo">
-                        <Gamepad2 size={19} />
+
+                        <Gamepad2 size={27} />
+
                         <span>STAM</span>
+
                     </Link>
 
-                    <div className="visual-disc"></div>
 
-                    <div className="visual-description">
+                    {/* VISUAL CONTENT */}
 
-                        <h2>
-                            Your library, built for the long haul.
-                        </h2>
+                    <div className="register-visual-content">
 
-                        <p>
-                            One account for curated releases,
-                            instant checkout, and every digital title
-                            you own.
-                        </p>
+                        <div className="register-visual-tag">
+
+                            <Sparkles size={15} />
+
+                            YOUR GAMING WORLD STARTS HERE
+
+                        </div>
+
+
+                        {/* GAME DISC */}
+
+                        <div className="visual-disc">
+
+                            <div className="disc-inner"></div>
+
+                        </div>
+
+
+                        {/* VISUAL DESCRIPTION */}
+
+                        <div className="visual-description">
+
+                            <h2>
+                                Your library,
+                                <br />
+                                built for the long haul.
+                            </h2>
+
+                            <p>
+                                One account for curated releases,
+                                secure checkout, and every digital
+                                title you own.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {/* BOTTOM NOTE */}
+
+                    <div className="register-visual-footer">
+
+                        <ShieldCheck size={16} />
+
+                        <span>
+                            A better home for your gaming collection.
+                        </span>
 
                     </div>
 
                 </section>
 
-                {/* RIGHT FORM */}
+
+                {/* =================================
+                    RIGHT FORM SECTION
+                ================================= */}
 
                 <section className="register-form-section">
 
                     <div className="register-form-content">
 
-                        <h1>Create your account</h1>
 
-                        <p className="register-subtitle">
-                            Set up your STAM profile to start building
-                            your digital game library.
-                        </p>
+                        {/* FORM HEADING */}
+
+                        <div className="register-heading">
+
+                            <div className="register-heading-tag">
+                                CREATE ACCOUNT
+                            </div>
+
+                            <h1>
+                                Join <span>STAM.</span>
+                            </h1>
+
+                            <p className="register-subtitle">
+                                Create your account and start building
+                                your digital game library.
+                            </p>
+
+                        </div>
+
+
+                        {/* REGISTRATION FORM */}
 
                         <form onSubmit={handleSubmit}>
 
@@ -201,11 +299,17 @@ function Register() {
 
                             <div className="register-two-column">
 
+
+                                {/* FULL NAME */}
+
                                 <div className="register-field">
 
-                                    <label>Full name</label>
+                                    <label htmlFor="full_name">
+                                        Full name
+                                    </label>
 
                                     <input
+                                        id="full_name"
                                         type="text"
                                         name="full_name"
                                         placeholder="Alex Mercer"
@@ -223,11 +327,17 @@ function Register() {
 
                                 </div>
 
+
+                                {/* USERNAME */}
+
                                 <div className="register-field">
 
-                                    <label>Username</label>
+                                    <label htmlFor="username">
+                                        Username
+                                    </label>
 
                                     <input
+                                        id="username"
                                         type="text"
                                         name="username"
                                         placeholder="mercer_99"
@@ -247,13 +357,17 @@ function Register() {
 
                             </div>
 
+
                             {/* EMAIL */}
 
                             <div className="register-field">
 
-                                <label>Email address</label>
+                                <label htmlFor="email">
+                                    Email address
+                                </label>
 
                                 <input
+                                    id="email"
                                     type="email"
                                     name="email"
                                     placeholder="player@stam.com"
@@ -264,22 +378,27 @@ function Register() {
                                 />
 
                                 <small>
-                                    We will send purchase confirmations here.
+                                    Purchase confirmations and verification
+                                    emails will be sent here.
                                 </small>
 
                                 {fieldError("email")}
 
                             </div>
 
+
                             {/* PASSWORD */}
 
                             <div className="register-field">
 
-                                <label>Password</label>
+                                <label htmlFor="password">
+                                    Password
+                                </label>
 
                                 <div className="register-password">
 
                                     <input
+                                        id="password"
                                         type={
                                             showPassword
                                                 ? "text"
@@ -298,45 +417,66 @@ function Register() {
                                         onClick={() =>
                                             setShowPassword(!showPassword)
                                         }
-                                    >
-                                        {showPassword ?
-                                            <EyeOff size={15} /> :
-                                            <Eye size={15} />
+                                        aria-label={
+                                            showPassword
+                                                ? "Hide password"
+                                                : "Show password"
                                         }
+                                    >
+
+                                        {showPassword ? (
+                                            <EyeOff size={18} />
+                                        ) : (
+                                            <Eye size={18} />
+                                        )}
+
                                     </button>
 
                                 </div>
 
+
+                                {/* PASSWORD STRENGTH */}
+
                                 {strength && (
+
                                     <div className="password-strength">
 
-                                        <div className={`strength-bar ${strength.toLowerCase()}`}>
+                                        <div
+                                            className={`strength-bar ${strength.toLowerCase()}`}
+                                        >
                                             <span></span>
                                         </div>
 
-                                        <small>{strength}</small>
+                                        <small className={`strength-text ${strength.toLowerCase()}`}>
+                                            {strength}
+                                        </small>
 
                                     </div>
+
                                 )}
 
                                 <small>
-                                    Minimum 8 characters with letters,
-                                    numbers, or symbols.
+                                    Use at least 8 characters with
+                                    letters, numbers or symbols.
                                 </small>
 
                                 {fieldError("password")}
 
                             </div>
 
+
                             {/* CONFIRM PASSWORD */}
 
                             <div className="register-field">
 
-                                <label>Confirm password</label>
+                                <label htmlFor="confirm_password">
+                                    Confirm password
+                                </label>
 
                                 <div className="register-password">
 
                                     <input
+                                        id="confirm_password"
                                         type={
                                             showConfirm
                                                 ? "text"
@@ -355,56 +495,78 @@ function Register() {
                                         onClick={() =>
                                             setShowConfirm(!showConfirm)
                                         }
-                                    >
-                                        {showConfirm ?
-                                            <EyeOff size={15} /> :
-                                            <Eye size={15} />
+                                        aria-label={
+                                            showConfirm
+                                                ? "Hide confirm password"
+                                                : "Show confirm password"
                                         }
+                                    >
+
+                                        {showConfirm ? (
+                                            <EyeOff size={18} />
+                                        ) : (
+                                            <Eye size={18} />
+                                        )}
+
                                     </button>
 
                                 </div>
 
                                 <small>
-                                    Must match the password entered above.
+                                    Must match your password.
                                 </small>
 
                                 {fieldError("confirm_password")}
 
                             </div>
 
+
                             {/* TERMS */}
 
-                            <label className="register-terms">
+                            <div className="register-terms-wrapper">
 
-                                <input
-                                    type="checkbox"
-                                    name="terms_accepted"
-                                    checked={formData.terms_accepted}
-                                    onChange={handleChange}
-                                />
+                                <label className="register-terms">
 
-                                <span>
-                                    I agree to the{" "}
-                                    <Link to="/terms">
-                                        Terms of Service
-                                    </Link>
-                                    {" "}and{" "}
-                                    <Link to="/privacy">
-                                        Privacy Policy
-                                    </Link>.
-                                </span>
+                                    <input
+                                        type="checkbox"
+                                        name="terms_accepted"
+                                        checked={formData.terms_accepted}
+                                        onChange={handleChange}
+                                    />
 
-                            </label>
+                                    <span>
+                                        I agree to the{" "}
+                                        <Link to="/terms">
+                                            Terms of Service
+                                        </Link>
+                                        {" "}and{" "}
+                                        <Link to="/privacy">
+                                            Privacy Policy
+                                        </Link>.
+                                    </span>
 
-                            {fieldError("terms_accepted")}
+                                </label>
+
+                                {fieldError("terms_accepted")}
+
+                            </div>
+
+
+                            {/* GENERAL ERROR */}
 
                             {generalError && (
-                                <div className="register-general-error">
+
+                                <div
+                                    className="register-general-error"
+                                    role="alert"
+                                >
                                     {generalError}
                                 </div>
+
                             )}
 
-                            {/* SUBMIT */}
+
+                            {/* SUBMIT BUTTON */}
 
                             <button
                                 type="submit"
@@ -413,25 +575,64 @@ function Register() {
                             >
 
                                 {loading ? (
+
                                     <>
                                         <Loader2
-                                            size={15}
+                                            size={18}
                                             className="register-spinner"
                                         />
+
                                         Creating Account...
                                     </>
+
                                 ) : (
-                                    "Create Account"
+
+                                    <>
+                                        Create Account
+
+                                        <ArrowRight size={18} />
+                                    </>
+
                                 )}
 
                             </button>
 
                         </form>
 
+
+                        {/* SECURITY NOTE */}
+
+                        <div className="register-security-note">
+
+                            <ShieldCheck size={15} />
+
+                            <span>
+                                Your account information is protected.
+                            </span>
+
+                        </div>
+
+
+                        {/* LOGIN LINK */}
+
                         <p className="register-login">
+
                             Already have an account?
-                            <Link to="/login"> Login</Link>
+
+                            <Link to="/login">
+                                Login
+                            </Link>
+
                         </p>
+
+
+                        {/* BACK HOME */}
+
+                        <Link to="/" className="register-back-home">
+
+                            Back to Home
+
+                        </Link>
 
                     </div>
 
@@ -440,6 +641,7 @@ function Register() {
             </div>
 
         </div>
+
     );
 }
 

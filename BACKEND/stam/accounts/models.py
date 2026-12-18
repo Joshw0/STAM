@@ -16,6 +16,13 @@ class CustomerProfile(models.Model):
 
     full_name = models.CharField(max_length=150)
 
+    profile_image = models.ImageField(
+        upload_to="customer_profiles/",
+        null=True,
+        blank=True
+    )
+
+
     terms_accepted = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)

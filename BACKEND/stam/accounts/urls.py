@@ -54,4 +54,16 @@ path(
         name="customer-profile"
     ),
 
+path(
+    "change-password/",
+    views.customer_change_password,
+    name="customer-change-password"
+),
+
+path(
+    "update-verification-email/",
+    views.update_verification_email,
+    name="update-verification-email"
+),
+
 ]

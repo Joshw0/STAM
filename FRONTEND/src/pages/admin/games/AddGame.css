@@ -1,0 +1,520 @@
+/* =========================================
+   ADD / EDIT GAME PAGES (shared stylesheet)
+   Rendered inside AdminLayout's <main class="admin-content">, which already
+   provides the page padding, so none is added here.
+========================================= */
+
+.add-game-page {
+    --game-field-gap: 20px;
+
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+    color: #e7e0ed;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+/* Keyboard focus (existing accent colour) */
+
+.add-game-page button:focus-visible,
+.add-game-page a:focus-visible {
+    outline: 2px solid #b5a0e9;
+    outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.add-game-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.add-game-header h1 {
+    margin: 0 0 6px;
+    color: #e7e0ed;
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.add-game-header p {
+    margin: 0;
+    color: #958ea0;
+    font-size: 14px;
+}
+
+.game-back-btn {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    background: #1d1a23;
+    color: #e7e0ed;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.game-back-btn:hover {
+    background: #292430;
+}
+
+/* ---------- Form + sections ---------- */
+
+.add-game-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.game-form-section {
+    box-sizing: border-box;
+    padding: 24px;
+    background: #1d1a23;
+    border: 1px solid #494454;
+    border-radius: 10px;
+}
+
+.game-form-section h2 {
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #494454;
+    color: #e7e0ed;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.game-form-section p {
+    margin: 0 0 16px;
+    color: #958ea0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ---------- Labels ---------- */
+
+.game-form-section label,
+.game-field-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #c9c2d2;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- Inputs ----------
+   These rules style every field in both pages. The Edit page used class names
+   (form-section, form-group...) that were never defined, which is why its
+   inputs had no background or border and disappeared into the dark page. */
+
+.game-form-section input:not([type="checkbox"]),
+.game-form-section textarea,
+.game-form-section select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: var(--game-field-gap);
+    padding: 11px 13px;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    outline: none;
+    background: #15121b;
+    color: #e7e0ed;
+    color-scheme: dark; /* white calendar icon, dark scrollbars and spinners */
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Fields inside a wrapper or grid get their spacing from the wrapper/grid */
+.game-form-group input:not([type="checkbox"]),
+.game-form-group textarea,
+.game-form-group select,
+.game-form-grid input:not([type="checkbox"]),
+.game-form-grid textarea,
+.game-form-grid select {
+    margin-bottom: 0;
+}
+
+.game-form-section textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.game-form-section input:focus,
+.game-form-section textarea:focus,
+.game-form-section select:focus {
+    border-color: #b5a0e9;
+    box-shadow: 0 0 0 3px rgba(181, 160, 233, 0.1);
+}
+
+.game-form-section input::placeholder,
+.game-form-section textarea::placeholder {
+    color: #706a7b;
+}
+
+.game-form-section select option {
+    background: #15121b;
+    color: #e7e0ed;
+}
+
+/* File inputs, with a themed "Choose file" button instead of the browser default */
+.game-form-section input[type="file"] {
+    padding: 7px 10px;
+    color: #958ea0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.game-form-section input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border: 1px solid #494454;
+    border-radius: 5px;
+    background: #1d1a23;
+    color: #e7e0ed;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.game-form-section input[type="file"]::file-selector-button:hover {
+    background: #292430;
+}
+
+/* ---------- Layout helpers ---------- */
+
+.game-form-group {
+    margin-bottom: var(--game-field-gap);
+}
+
+.game-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--game-field-gap) 22px;
+}
+
+.game-form-grid > .game-form-group {
+    margin-bottom: 0;
+}
+
+.game-form-grid > .game-full-width {
+    grid-column: 1 / -1;
+}
+
+/* A grid followed by another field needs the same gap as everything else */
+.game-form-grid + .game-form-group {
+    margin-top: var(--game-field-gap);
+}
+
+/* No extra space under the last element of a card */
+.game-form-section > :last-child,
+.game-form-section > .game-form-group:last-child,
+.game-form-section > :is(input, textarea, select):last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Checkboxes ---------- */
+
+.game-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.game-checkbox-grid label {
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    background: #15121b;
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.game-checkbox-grid label:hover {
+    border-color: #665396;
+}
+
+.game-checkbox-grid input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #b5a0e9;
+    cursor: pointer;
+}
+
+/* ---------- Image previews ---------- */
+
+.game-image-preview,
+.game-banner-preview {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0 0 var(--game-field-gap);
+    object-fit: contain;      /* shows the whole image, never stretched or cropped */
+    background: #15121b;
+    border: 1px solid #494454;
+    border-radius: 8px;
+}
+
+.game-image-preview {
+    width: 220px;
+    aspect-ratio: 4 / 3;
+}
+
+.game-banner-preview {
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 16 / 9;
+}
+
+/* In the edit form the preview sits above its input */
+.game-form-group > .game-image-preview,
+.game-form-group > .game-banner-preview {
+    margin-bottom: 12px;
+}
+
+.game-gallery-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
+    margin: 0 0 var(--game-field-gap);
+}
+
+.game-gallery-preview:empty {
+    display: none;
+}
+
+/* No trailing gap under the file input when there are no thumbnails yet */
+.game-form-section > input:has(+ .game-gallery-preview:empty) {
+    margin-bottom: 0;
+}
+
+.game-form-group > .game-gallery-preview {
+    margin-bottom: 0;
+}
+
+.game-gallery-preview > div {
+    min-width: 0;
+}
+
+.game-gallery-preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid #494454;
+    border-radius: 7px;
+}
+
+.game-remove-btn {
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid #6b3d4b;
+    border-radius: 5px;
+    background: transparent;
+    color: #e7a6b4;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.game-remove-btn:hover {
+    background: rgba(180, 70, 95, 0.12);
+}
+
+.game-gallery-preview .game-remove-btn {
+    width: 100%;
+    margin-top: 7px;
+}
+
+/* Newly selected gallery files (edit page) */
+.game-file-row {
+    margin-top: 8px;
+    padding: 8px 8px 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    background: #15121b;
+    font-size: 13px;
+}
+
+.game-file-row span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.game-file-row .game-remove-btn {
+    flex-shrink: 0;
+}
+
+/* ---------- Installer ---------- */
+
+.game-form-section .installer-info {
+    margin-bottom: var(--game-field-gap);
+    padding: 16px;
+    border: 1px solid #494454;
+    border-radius: 8px;
+    background: #1d1a23;
+}
+
+.game-form-section .installer-info p {
+    margin: 6px 0;
+    color: #958ea0;
+}
+
+.game-form-section .game-file-note {
+    margin: 8px 0 0;
+}
+
+/* ---------- Alerts ---------- */
+
+.game-alert {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.game-alert pre {
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    white-space: pre-wrap;
+}
+
+.game-alert.error {
+    border: 1px solid #8d4655;
+    background: rgba(141, 70, 85, 0.12);
+    color: #f0a5b3;
+}
+
+.game-alert.success {
+    border: 1px solid #397b60;
+    background: rgba(57, 123, 96, 0.12);
+    color: #8bd7b3;
+}
+
+/* ---------- Form actions (40px buttons, like the rest of STAM) ---------- */
+
+.game-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.game-form-actions button {
+    box-sizing: border-box;
+    min-width: 130px;
+    min-height: 40px;
+    padding: 0 22px;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    background: #1d1a23;
+    color: #e7e0ed;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+.game-form-actions button:last-child {
+    border-color: #665396;
+    background: #665396;
+    color: #ffffff;
+}
+
+.game-form-actions button:hover {
+    opacity: 0.88;
+}
+
+.game-form-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Loading ---------- */
+
+.game-form-loading {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #15121b;
+    color: #b5a0e9;
+    font-size: 15px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .add-game-header .game-back-btn {
+        width: 100%;
+    }
+
+    .game-form-section {
+        padding: 18px;
+    }
+
+    .game-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-image-preview {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    /* 16px prevents iOS from zooming into the field */
+    .game-form-section input:not([type="checkbox"]),
+    .game-form-section textarea,
+    .game-form-section select {
+        font-size: 16px;
+    }
+
+    .game-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .game-form-actions button {
+        width: 100%;
+    }
+}

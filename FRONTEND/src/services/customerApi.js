@@ -16,6 +16,11 @@ customerApi.interceptors.request.use((config) => {
         config.headers.Authorization = `Token ${token}`;
     }
 
+    // Handle image upload using FormData
+    if (config.data instanceof FormData) {
+        delete config.headers["Content-Type"];
+    }
+
     return config;
 });
 

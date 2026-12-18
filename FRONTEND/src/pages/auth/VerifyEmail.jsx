@@ -45,6 +45,10 @@ function VerifyEmail() {
 
     const [resendCooldown, setResendCooldown] = useState(30);
 
+    const [showEmailEditor, setShowEmailEditor] = useState(false);
+    const [newEmail, setNewEmail] = useState("");
+    const [updatingEmail, setUpdatingEmail] = useState(false);
+
     const [challenge, setChallenge] = useState(() => {
 
         try {
@@ -260,6 +264,97 @@ function VerifyEmail() {
     };
 
 
+    const handleUpdateEmail = async (e) => {
+        e.preventDefault();
+
+        const trimmedEmail = newEmail.trim().toLowerCase();
+
+        if (!trimmedEmail) {
+            setError("Please enter your email address.");
+            return;
+        }
+
+        if (trimmedEmail === challenge.email?.toLowerCase()) {
+            setError("Please enter a different email address.");
+            return;
+        }
+
+        try {
+            setUpdatingEmail(true);
+            setError("");
+            setSuccessMessage("");
+
+            const response = await customerApi.post(
+                "/accounts/update-verification-email/",
+                {
+                    challenge_id: challenge.challenge_id,
+                    email: trimmedEmail
+                }
+            );
+
+            if (response.data.success) {
+
+                const updatedChallenge = {
+                    ...challenge,
+                    email: response.data.email
+                };
+
+                // Update React state
+                setChallenge(updatedChallenge);
+
+                // Update session storage
+                sessionStorage.setItem(
+                    "stam_verification",
+                    JSON.stringify(updatedChallenge)
+                );
+
+                // Clear previous OTP
+                setOtp(["", "", "", "", "", ""]);
+
+                // Reset OTP timer
+                setSeconds(response.data.expires_in || 105);
+
+                // Reset resend cooldown
+                setResendCooldown(
+                    response.data.resend_cooldown || 30
+                );
+
+                setResendAvailable(false);
+
+                setShowEmailEditor(false);
+
+                setSuccessMessage(
+                    "Email updated successfully. A new OTP has been sent."
+                );
+
+                inputsRef.current[0]?.focus();
+            }
+
+        } catch (err) {
+
+            console.error(
+                "Email update error:",
+                err.response?.data
+            );
+
+            const data = err.response?.data;
+
+            const validationErrors = data?.errors
+                ? Object.values(data.errors).flat().join(" ")
+                : "";
+
+            setError(
+                data?.message ||
+                validationErrors ||
+                "Unable to update email. Please try again."
+            );
+
+        } finally {
+            setUpdatingEmail(false);
+        }
+    };
+
+
     const handleResend = async () => {
 
         if (resending || resendCooldown > 0) return;
@@ -351,15 +446,78 @@ function VerifyEmail() {
 
                         <h1>Verify Your Email</h1>
 
-                        <p className="verify-description">
+                        <div className="verify-email-section">
 
-                            We sent a 6-digit verification code to
+                            <p className="verify-description">
+                                We sent a 6-digit verification code to
+                                <strong>
+                                    {" "}{challenge.email}
+                                </strong>
+                            </p>
 
-                            <strong>
-                                {" "}{challenge.email}
-                            </strong>
+                            {!showEmailEditor && (
+                                <button
+                                    type="button"
+                                    className="verify-update-email-btn"
+                                    onClick={() => {
+                                        setNewEmail(challenge.email || "");
+                                        setShowEmailEditor(true);
+                                        setError("");
+                                        setSuccessMessage("");
+                                    }}
+                                    disabled={loading || updatingEmail || verified}
+                                >
+                                    Update Email
+                                </button>
+                            )}
 
-                        </p>
+                            {showEmailEditor && (
+                                <form
+                                    className="verify-email-edit-form"
+                                    onSubmit={handleUpdateEmail}
+                                >
+                                    <label htmlFor="newVerificationEmail">
+                                        Enter your correct email
+                                    </label>
+
+                                    <input
+                                        id="newVerificationEmail"
+                                        type="email"
+                                        className="form-control"
+                                        placeholder="Enter new email address"
+                                        value={newEmail}
+                                        onChange={(e) => setNewEmail(e.target.value)}
+                                        maxLength={254}
+                                        required
+                                    />
+
+                                    <div className="verify-email-edit-actions">
+
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setShowEmailEditor(false);
+                                                setError("");
+                                            }}
+                                            disabled={updatingEmail}
+                                        >
+                                            Cancel
+                                        </button>
+
+                                        <button
+                                            type="submit"
+                                            disabled={updatingEmail}
+                                        >
+                                            {updatingEmail
+                                                ? "Updating..."
+                                                : "Update Email & Resend OTP"}
+                                        </button>
+
+                                    </div>
+                                </form>
+                            )}
+
+                        </div>
 
 
                         <form onSubmit={handleVerify}>

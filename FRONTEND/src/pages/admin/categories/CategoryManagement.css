@@ -1,0 +1,763 @@
+/* Rendered inside AdminLayout's <main class="admin-content">, which already
+   provides the page padding and max width, so no extra padding here. */
+
+.category-page {
+    min-width: 0;
+    color: #e7e0ed;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+/* Keyboard focus (existing accent colour) */
+
+.category-page a:focus-visible,
+.category-page button:focus-visible,
+.category-upload-box:focus-visible {
+    outline: 2px solid #b5a0e9;
+    outline-offset: 2px;
+}
+
+.category-page .btn:focus-visible {
+    box-shadow: none;
+}
+
+/* ---------- Page header ---------- */
+
+.category-page-header {
+    margin-bottom: 24px;
+}
+
+.category-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: #958ea0;
+    font-size: 13px;
+}
+
+.category-breadcrumb a {
+    color: #b5a0e9;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.category-breadcrumb a:hover {
+    color: #e7e0ed;
+}
+
+.category-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 20px;
+    flex-wrap: wrap;
+}
+
+.category-heading-row h1 {
+    margin: 0 0 6px;
+    color: #e7e0ed;
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.category-heading-row p {
+    margin: 0;
+    color: #958ea0;
+    font-size: 14px;
+}
+
+.category-games-count {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid #494454;
+    border-radius: 30px;
+    background: #1d1a23;
+    color: #cbc3d7;
+    font-size: 13px;
+}
+
+.category-games-number {
+    color: #b5a0e9;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ---------- Cards ---------- */
+
+.category-form-card,
+.category-table-card {
+    box-sizing: border-box;
+    background: #1d1a23;
+    border: 1px solid #494454;
+    border-radius: 12px;
+}
+
+.category-form-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.category-table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+/* The form page is a single-record form: cap its width so fields do not
+   stretch across very wide screens. */
+.category-page-form .category-heading-row,
+.category-page-form .category-alert,
+.category-page-form .category-form-card {
+    max-width: 960px;
+}
+
+/* ---------- Form fields ---------- */
+
+.category-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e7e0ed;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-label span {
+    color: #ffb4ab;
+}
+
+/* !important is kept on colours/borders on purpose: it overrides every
+   Bootstrap state (hover, focus, disabled) of form-control / form-select. */
+.category-input {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 10px 14px;
+    color: #e7e0ed !important;
+    background-color: #211e27 !important;
+    border: 1px solid #494454 !important;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.category-input:focus {
+    border-color: #b5a0e9 !important;
+    box-shadow: 0 0 0 2px rgba(181, 160, 233, 0.15) !important;
+}
+
+.category-input::placeholder {
+    color: #958ea0;
+}
+
+.category-input option {
+    color: #e7e0ed;
+    background: #211e27;
+}
+
+.category-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.category-help {
+    display: block;
+    margin-top: 7px;
+    color: #958ea0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Image upload + preview (16:9, matching the recommended 1280x720) ---------- */
+
+.category-upload-box {
+    box-sizing: border-box;
+    min-height: 170px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    cursor: pointer;
+    background: #211e27;
+    border: 1px dashed #958ea0;
+    border-radius: 9px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.category-upload-box:hover {
+    background: #2c2832;
+    border-color: #b5a0e9;
+}
+
+.category-upload-box strong {
+    max-width: 100%;
+    color: #e7e0ed;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.category-upload-box span {
+    color: #958ea0;
+    font-size: 12px;
+}
+
+.category-upload-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 4px;
+    color: #b5a0e9;
+    background: #37333d;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.category-image-preview,
+.category-image-empty {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid #494454;
+    border-radius: 8px;
+}
+
+.category-image-preview {
+    height: auto;
+    object-fit: cover;
+}
+
+.category-image-empty {
+    display: grid;
+    place-items: center;
+    color: #958ea0;
+    background: #211e27;
+    font-size: 13px;
+}
+
+.category-assignment {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #e7e0ed;
+    background: #211e27;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.category-assignment a {
+    color: #b5a0e9;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.category-assignment a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Buttons (40px tall, like the rest of STAM) ---------- */
+
+.category-form-actions {
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid #494454;
+}
+
+/* !important kept on purpose: overrides Bootstrap's .btn hover/focus/active states */
+.category-primary-btn,
+.category-cancel-btn,
+.category-delete-btn {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.category-primary-btn {
+    color: #fff !important;
+    background: #665396 !important;
+    border: 1px solid #665396 !important;
+    font-weight: 600;
+}
+
+.category-primary-btn:hover {
+    background: #806cb1 !important;
+    border-color: #806cb1 !important;
+}
+
+.category-primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.category-cancel-btn {
+    color: #e7e0ed !important;
+    background: transparent !important;
+    border: 1px solid #494454 !important;
+    font-weight: 600;
+}
+
+.category-cancel-btn:hover {
+    background: #2c2832 !important;
+}
+
+.category-delete-btn {
+    color: #ffb4ab !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 180, 171, 0.4) !important;
+    font-weight: 600;
+}
+
+.category-delete-btn:hover {
+    background: rgba(147, 0, 10, 0.2) !important;
+}
+
+.category-delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ---------- Alerts ---------- */
+
+.category-alert {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.category-alert-error {
+    color: #ffdada;
+    background: #3b171b;
+    border: 1px solid #75333a;
+}
+
+.category-alert-success {
+    color: #a7f3d0;
+    background: #132a20;
+    border: 1px solid #24543d;
+}
+
+/* ---------- List page: toolbar ---------- */
+
+
+.category-toolbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.category-search {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 44px;
+    flex: 1 1 0;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 14px;
+
+    background: #1d1a23;
+    border: 1px solid #494454;
+    border-radius: 7px;
+
+    transition: border-color 0.2s;
+}
+
+.category-search input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    color: #e7e0ed;
+    background: transparent;
+    border: 0;
+    outline: 0;
+
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.category-search input::placeholder {
+    color: #958ea0;
+    text-align: left;
+    opacity: 1;
+}
+
+.category-search input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.category-filter {
+    flex: 0 0 190px;
+    width: 190px;
+}
+
+
+.category-filter option {
+    background: #211e27;
+}
+
+/* ---------- List page: table ---------- */
+
+.category-table-heading {
+    padding: 20px 24px;
+    border-bottom: 1px solid #494454;
+}
+
+.category-table-heading h5 {
+    margin: 0 0 4px;
+    color: #e7e0ed;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.category-table-heading span {
+    color: #958ea0;
+    font-size: 12px;
+}
+
+/* min-width keeps columns readable; the .table-responsive wrapper scrolls on small screens */
+.category-table {
+    min-width: 720px;
+    color: #e7e0ed;
+    --bs-table-bg: transparent;
+    --bs-table-color: #000000;
+    --bs-table-border-color: #37333d;
+    
+}
+
+.category-table thead th {
+    padding: 14px 18px;
+    color: #958ea0;
+    background: #211e27;
+    border-bottom: 1px solid #494454;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+   
+}
+
+.category-table tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #37333d;
+    font-size: 13px;
+     background-color: #1d1d1d;
+}
+
+.category-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.category-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.category-table-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 190px;
+}
+
+/* 16:9 thumbnails so category images are not cropped awkwardly */
+.category-table-info img,
+.category-table-placeholder {
+    width: 64px;
+    height: 36px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #494454;
+}
+
+.category-table-placeholder {
+    display: grid;
+    place-items: center;
+    color: #b5a0e9;
+    background: #37333d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.category-table-info strong {
+    display: block;
+    color: #e7e0ed;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.category-table-info small {
+    display: block;
+    margin-top: 3px;
+    color: #958ea0;
+    font-size: 11px;
+}
+
+.category-description {
+    display: block;
+    max-width: 260px;
+    color: #bdb5c8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.category-game-badge,
+.category-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    line-height: 1.2;
+}
+
+.category-game-badge {
+    color: #cbc3d7;
+    background: #37333d;
+    font-size: 12px;
+}
+
+.category-status {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.category-status.is-active {
+    color: #a7f3d0;
+    background: #132a20;
+}
+
+.category-status.is-inactive {
+    color: #cbc3d7;
+    background: #37333d;
+}
+
+.category-row-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* Larger hit area for the text actions */
+.category-action-link,
+.category-action-delete {
+    min-height: 32px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    color: #b5a0e9;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.category-action-link:hover {
+    color: #e7e0ed;
+    text-decoration: underline;
+}
+
+.category-action-delete {
+    color: #ffb4ab;
+}
+
+.category-action-delete:hover {
+    color: #ffdada;
+}
+
+.category-action-delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Pagination ---------- */
+
+.category-pagination {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid #494454;
+}
+
+.category-pagination > span {
+    color: #958ea0;
+    font-size: 12px;
+}
+
+.category-pagination-controls {
+    flex-wrap: wrap;
+}
+
+.category-page-btn {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 10px;
+    color: #cbc3d7;
+    background: #211e27;
+    border: 1px solid #494454;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.category-page-btn:hover:not(:disabled),
+.category-page-btn.active {
+    color: #fff;
+    background: #665396;
+    border-color: #665396;
+}
+
+.category-page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- Empty + loading states ---------- */
+
+.category-empty,
+.category-loading {
+    min-height: 260px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #958ea0;
+}
+
+.category-empty h5 {
+    margin: 12px 0 6px;
+    color: #e7e0ed;
+}
+
+.category-empty p,
+.category-loading p {
+    margin: 5px 0 16px;
+    font-size: 13px;
+}
+
+.category-empty-icon {
+    color: #b5a0e9;
+    font-size: 36px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 991px) {
+    .category-table-heading,
+    .category-pagination {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .category-page-header {
+        margin-bottom: 20px;
+    }
+
+    .category-heading-row .category-primary-btn {
+        width: 100%;
+    }
+
+    .category-form-card {
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .category-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .category-search {
+        max-width: none;
+    }
+
+    .category-filter {
+        width: 100%;
+    }
+
+    .category-table-heading,
+    .category-pagination {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .category-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* 16px prevents iOS from zooming into the field */
+    .category-input,
+    .category-filter,
+    .category-search input {
+        font-size: 16px;
+    }
+
+    /* Form actions: full-width stack, primary action first, destructive last */
+    .category-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .category-form-buttons {
+        width: 100%;
+        flex-direction: column-reverse;
+    }
+
+    .category-form-actions .btn {
+        width: 100%;
+    }
+
+    /* the empty spacer used in "add" mode would only add a stray gap */
+    .category-form-actions > span:empty {
+        display: none;
+    }
+}

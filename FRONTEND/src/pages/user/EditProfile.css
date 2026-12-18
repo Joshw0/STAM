@@ -1,0 +1,512 @@
+.edit-profile-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #15121b;
+    color: #e7e0ed;
+    font-family: "Instrument Sans", sans-serif;
+    overflow-x: clip; /* safety net against sideways scrolling */
+}
+
+/* Same width + side gutters as the navbar (tokens come from CustomerNavbar.css) */
+.edit-profile-page .edit-profile-main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--stam-container-max, 1440px);
+    margin: 0 auto;
+    padding: 32px var(--stam-gutter, 5%) 64px;
+}
+
+/* Keyboard focus (existing accent colour) */
+
+.edit-profile-page a:focus-visible,
+.edit-profile-page button:focus-visible {
+    outline: 2px solid #b5a0e9;
+    outline-offset: 2px;
+}
+
+/* Loading / error states */
+
+.edit-profile-loading {
+    box-sizing: border-box;
+    min-height: 70vh;
+    padding: 32px var(--stam-gutter, 5%);
+    background: #15121b;
+    color: #e7e0ed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.edit-profile-loading p,
+.edit-profile-loading h4 {
+    margin: 0;
+}
+
+.edit-profile-error {
+    text-align: center;
+}
+
+/* Sidebar */
+
+.edit-profile-sidebar {
+    box-sizing: border-box;
+    padding: 16px;
+    background: #1d1a23;
+    border: 1px solid #494454;
+    border-radius: 12px;
+}
+
+.edit-sidebar-heading {
+    display: block;
+    padding: 8px 16px;
+    color: #958ea0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.edit-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.edit-sidebar-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border-radius: 7px;
+    color: #cbc3d7;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.edit-sidebar-link:hover {
+    color: #ffffff;
+    background: #2c2832;
+}
+
+.edit-sidebar-link.active {
+    color: #b5a0e9;
+    background: rgba(102, 83, 150, 0.25);
+}
+
+.edit-sidebar-link .material-symbols-outlined {
+    flex-shrink: 0;
+    font-size: 21px;
+}
+
+/* Main Content */
+
+.edit-profile-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.edit-profile-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.edit-back-link {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #b5a0e9;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.edit-back-link:hover {
+    color: #d0bcff;
+    text-decoration: underline;
+}
+
+.edit-back-link .material-symbols-outlined {
+    font-size: 19px;
+}
+
+.edit-profile-heading h1 {
+    margin: 0;
+    color: #e7e0ed;
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.edit-profile-heading p {
+    margin: 0;
+    color: #958ea0;
+    font-size: 14px;
+}
+
+/* Banner, alert and form card share one width, left-aligned with the heading */
+
+.edit-profile-content > .edit-success-banner,
+.edit-profile-content > .edit-alert,
+.edit-profile-content > .edit-profile-form-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 650px;
+}
+
+/* Alerts: spacing comes only from the content gap */
+
+.edit-profile-content > .edit-alert {
+    margin: 0;
+}
+
+/* Success */
+
+.edit-success-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #132a20;
+    border: 1px solid rgba(110, 231, 183, 0.3);
+    border-radius: 8px;
+    color: #a7f3d0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.edit-success-banner .material-symbols-outlined {
+    flex-shrink: 0;
+    font-size: 21px;
+}
+
+/* Form Card */
+
+.edit-profile-form-card {
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: #1d1a23;
+    border: 1px solid #494454;
+    border-radius: 12px;
+}
+
+/* Avatar / profile image */
+
+.edit-avatar-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 22px;
+}
+
+.edit-avatar {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #b5a0e9;
+    border-radius: 50%;
+    background: #30283e;
+    color: #d8c9fa;
+    font-size: 30px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.edit-avatar-image {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+}
+
+.edit-avatar-details {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.edit-avatar-details h3 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.edit-avatar-details p {
+    margin: 0 0 12px;
+    color: #958ea0;
+    font-size: 13px;
+}
+
+.edit-image-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit-upload-btn,
+.edit-remove-image-btn {
+    box-sizing: border-box;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-upload-btn {
+    background: #b5a0e9;
+    color: #191522;
+    border: 1px solid #b5a0e9;
+}
+
+.edit-upload-btn:hover:not(:disabled) {
+    background: #c6b5f1;
+    border-color: #c6b5f1;
+}
+
+.edit-upload-btn .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.edit-remove-image-btn {
+    background: transparent;
+    color: #ff8585;
+    border: 1px solid #75444a;
+}
+
+.edit-remove-image-btn:hover:not(:disabled) {
+    background: rgba(255, 90, 90, 0.1);
+}
+
+.edit-upload-btn:disabled,
+.edit-remove-image-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* One divider only (spacing comes from the card gap) */
+
+.edit-form-divider {
+    height: 1px;
+    margin: 0;
+    background: #494454;
+}
+
+/* Form Fields */
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-form-group > label,
+.edit-label-row label {
+    margin: 0;
+    color: #e7e0ed;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.edit-profile-input {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 11px 14px;
+    background: #211e27;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    color: #e7e0ed;
+    font-size: 14px;
+}
+
+.edit-profile-input:focus {
+    background: #211e27;
+    border-color: #b5a0e9;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(181, 160, 233, 0.12);
+}
+
+.edit-profile-input::placeholder {
+    color: #958ea0;
+}
+
+/* Disabled while saving: keep the dark field instead of Bootstrap's default */
+.edit-profile-input:disabled {
+    background: #211e27;
+    color: #958ea0;
+    opacity: 0.7;
+}
+
+.edit-profile-input[readonly] {
+    cursor: not-allowed;
+    background: #2c2832;
+    color: #cbc3d7;
+}
+
+.edit-form-group small {
+    color: #958ea0;
+    font-size: 11px;
+}
+
+.edit-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.edit-verified-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #6ee7b7;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.edit-verified-label .material-symbols-outlined {
+    font-size: 17px;
+}
+
+/* Actions */
+
+.edit-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #494454;
+}
+
+.edit-cancel-btn,
+.edit-primary-btn {
+    box-sizing: border-box;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-cancel-btn {
+    background: transparent;
+    border: 1px solid #494454;
+    color: #e7e0ed;
+}
+
+.edit-cancel-btn:hover:not(:disabled) {
+    background: #2c2832;
+}
+
+.edit-primary-btn {
+    background: #665396;
+    border: 1px solid #665396;
+    color: #ffffff;
+}
+
+.edit-primary-btn:hover:not(:disabled) {
+    background: #806cb1;
+    border-color: #806cb1;
+    color: #ffffff;
+}
+
+.edit-primary-btn .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.edit-primary-btn:disabled,
+.edit-cancel-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+    .edit-profile-content {
+        gap: 20px;
+    }
+
+    .edit-sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .edit-profile-page .edit-profile-main {
+        padding-top: 20px;
+        padding-bottom: 40px;
+    }
+
+    .edit-profile-form-card {
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .edit-avatar-section {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .edit-avatar {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+        font-size: 24px;
+    }
+
+    .edit-image-actions {
+        gap: 8px;
+    }
+
+    /* 16px prevents iOS from zooming into the field */
+    .edit-profile-input {
+        font-size: 16px;
+    }
+
+    .edit-profile-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .edit-cancel-btn,
+    .edit-primary-btn {
+        width: 100%;
+    }
+}

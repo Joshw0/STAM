@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" width="420" height="112" fill="none" role="img" aria-label="STAM gaming brand logo">
+  <defs>
+    <linearGradient id="stam-purple-grad" x1="12" y1="12" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="55%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+    <linearGradient id="stam-s-grad" x1="126" y1="28" x2="180" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <filter id="stam-neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Futuristic S-Portal Geometric Emblem -->
+  <g id="stam-icon">
+    <!-- Outer Chamfered Portal Frame -->
+    <polygon
+      points="28,10 84,10 102,28 102,84 84,102 28,102 10,84 10,28"
+      fill="#101014"
+      stroke="url(#stam-purple-grad)"
+      stroke-width="3"
+    />
+
+    <!-- Subtle Inner Portal Rim -->
+    <polygon
+      points="31,16 81,16 96,31 96,81 81,96 31,96 16,81 16,31"
+      fill="none"
+      stroke="#A855F7"
+      stroke-opacity="0.28"
+      stroke-width="1"
+    />
+
+    <!-- Gaming Trigger / Controller Side Pips -->
+    <rect x="6" y="46" width="4" height="20" rx="1.5" fill="#8B5CF6" />
+    <rect x="102" y="46" width="4" height="20" rx="1.5" fill="#A855F7" />
+
+    <!-- Upper S Portal Blade -->
+    <path
+      d="M34 30 H78 L70 42 H44 L38 48 L56 54 H78 L72 64 H44 L30 50 L30 34 Z"
+      fill="url(#stam-purple-grad)"
+      filter="url(#stam-neon-glow)"
+    />
+
+    <!-- Lower S Portal Blade -->
+    <path
+      d="M78 82 H34 L42 70 H68 L74 64 L56 58 H34 L40 48 H68 L82 62 L82 78 Z"
+      fill="#A855F7"
+    />
+
+    <!-- Center Digital Portal Diamond Core -->
+    <polygon
+      points="56,47 65,56 56,65 47,56"
+      fill="#101014"
+      stroke="#FFFFFF"
+      stroke-opacity="0.85"
+      stroke-width="1.5"
+    />
+
+    <!-- Subtle White Geometric Highlights -->
+    <path d="M35 31.5 H75" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M37 80.5 H77" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Custom Geometric Sans-Serif Wordmark: STAM -->
+  <g id="stam-wordmark" style="paint-order: stroke;">
+    <!-- Custom S (Echoing Portal Geometry) -->
+    <path
+      d="M132 30 H180 L174 41 H142 L139 45 V50 L143 52 H173 L181 58 V74 L173 82 H126 L132 71 H166 L169 67 V62 L165 60 H135 L127 54 V38 Z"
+      fill="url(#stam-s-grad)"
+      stroke="#101014"
+      stroke-width="1.5"
+    />
+
+    <!-- Custom T -->
+    <path
+      d="M192 30 H250 L246 41 H227 V82 H214 V41 H192 Z"
+      fill="#FFFFFF"
+      stroke="#101014"
+      stroke-width="1.5"
+    />
+
+    <!-- Custom A (Sharp Geometric Apex with Portal Crossbar) -->
+    <path
+      d="M276 30 H292 L318 82 H304 L298 69 H270 L264 82 H250 L276 30 Z M275 58 H293 L284 40 Z"
+      fill="#FFFFFF"
+      fill-rule="evenodd"
+      stroke="#101014"
+      stroke-width="1.5"
+    />
+
+    <!-- Custom M (Bold Architectural Angles) -->
+    <path
+      d="M328 30 H343 L361 59 L379 30 H394 V82 H381 V49 L365 74 H357 L341 49 V82 H328 Z"
+      fill="#FFFFFF"
+      stroke="#101014"
+      stroke-width="1.5"
+    />
+  </g>
+</svg>
