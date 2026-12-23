@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import ImageCropModal from "../../../components/admin/ImageCropModal";
+
 import {
     createGame,
     getGameFormOptions
@@ -49,6 +51,9 @@ function AddGame() {
     const [pageLoading, setPageLoading] = useState(true);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+
+    const [cropFile, setCropFile] = useState(null);
+    const [cropType, setCropType] = useState("");
 
     // Always holds the latest preview URLs so they can be released on unmount.
     const previewsRef = useRef({ cover: "", banner: "", gallery: [] });
@@ -126,29 +131,85 @@ const loadOptions = async () => {
         }));
     };
 
-    const handleImage = (e, type) => {
-        const file = e.target.files?.[0];
+const handleImage = (e, type) => {
+    const file = e.target.files?.[0];
 
-        if (!file) return;
+    if (!file) return;
 
-        if (!file.type.startsWith("image/")) {
-            setError("Please select a valid image.");
-            e.target.value = "";
-            return;
+    if (!file.type.startsWith("image/")) {
+        setError("Please select a valid image.");
+        e.target.value = "";
+        return;
+    }
+
+    setCropFile(file);
+    setCropType(type);
+    e.target.value = "";
+};
+
+
+
+const handleUseOriginal = (originalFile) => {
+    const previewUrl = URL.createObjectURL(originalFile);
+
+    if (cropType === "cover") {
+        if (coverPreview.startsWith("blob:")) {
+            URL.revokeObjectURL(coverPreview);
         }
 
-        const preview = URL.createObjectURL(file);
-
-        if (type === "cover") {
-            setCoverImage(file);
-            setCoverPreview(preview);
-        } else {
-            setBannerImage(file);
-            setBannerPreview(preview);
+        setCoverImage(originalFile);
+        setCoverPreview(previewUrl);
+    } else if (cropType === "banner") {
+        if (bannerPreview.startsWith("blob:")) {
+            URL.revokeObjectURL(bannerPreview);
         }
 
-        setError("");
-    };
+        setBannerImage(originalFile);
+        setBannerPreview(previewUrl);
+    }
+
+    setCropFile(null);
+    setCropType("");
+};
+
+
+const handleCropApply = (croppedFile) => {
+    const preview = URL.createObjectURL(croppedFile);
+
+    if (cropType === "cover") {
+        if (coverPreview.startsWith("blob:")) {
+            URL.revokeObjectURL(coverPreview);
+        }
+
+        setCoverImage(croppedFile);
+        setCoverPreview(preview);
+    } else if (cropType === "banner") {
+        if (bannerPreview.startsWith("blob:")) {
+            URL.revokeObjectURL(bannerPreview);
+        }
+
+        setBannerImage(croppedFile);
+        setBannerPreview(preview);
+    }
+
+    setCropFile(null);
+    setCropType("");
+    setError("");
+};
+
+const handleCropCancel = () => {
+    setCropFile(null);
+    setCropType("");
+};
+
+const handleEditImage = (type) => {
+    const file = type === "cover" ? coverImage : bannerImage;
+
+    if (!file) return;
+
+    setCropFile(file);
+    setCropType(type);
+};
 
     const handleGallery = (e) => {
         const files = Array.from(e.target.files || []);
@@ -273,6 +334,23 @@ const loadOptions = async () => {
 
     return (
         <div className="add-game-page">
+
+{cropFile && (
+    <ImageCropModal
+        file={cropFile}
+        title={
+            cropType === "cover"
+                ? "Edit Game Cover"
+                : "Edit Game Banner"
+        }
+        onCancel={() => {
+            setCropFile(null);
+            setCropType(null);
+        }}
+        onApply={handleCropApply}
+        onUseOriginal={handleUseOriginal}
+    />
+)}
 
             <div className="add-game-header">
                 <div>
@@ -429,13 +507,23 @@ const loadOptions = async () => {
                         onChange={e => handleImage(e, "cover")}
                     />
 
-                    {coverPreview && (
-                        <img
-                            src={coverPreview}
-                            alt="Cover preview"
-                            className="game-image-preview"
-                        />
-                    )}
+{coverPreview && (
+    <div className="game-edit-image-wrapper">
+        <img
+            src={coverPreview}
+            alt="Cover preview"
+            className="game-image-preview"
+        />
+
+        <button
+            type="button"
+            className="game-edit-image-btn"
+            onClick={() => handleEditImage("cover")}
+        >
+            Edit Image
+        </button>
+    </div>
+)}
 
                     <label htmlFor="game-banner">Banner Image</label>
                     <input
@@ -445,13 +533,23 @@ const loadOptions = async () => {
                         onChange={e => handleImage(e, "banner")}
                     />
 
-                    {bannerPreview && (
-                        <img
-                            src={bannerPreview}
-                            alt="Banner preview"
-                            className="game-banner-preview"
-                        />
-                    )}
+{bannerPreview && (
+    <div className="game-edit-image-wrapper">
+        <img
+            src={bannerPreview}
+            alt="Banner preview"
+            className="game-banner-preview"
+        />
+
+        <button
+            type="button"
+            className="game-edit-image-btn"
+            onClick={() => handleEditImage("banner")}
+        >
+            Edit Image
+        </button>
+    </div>
+)}
 
                     <label htmlFor="game-gallery">Gallery Screenshots</label>
                     <input

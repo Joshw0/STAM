@@ -889,3 +889,33 @@ body {
     }
 
 }
+
+
+.suspended-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.suspended-message {
+    color: #ff6b6b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-help {
+    border: 1px solid #ff6b6b;
+    background: transparent;
+    color: #ff6b6b;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-help:hover {
+    background: #ff6b6b;
+    color: white;
+}

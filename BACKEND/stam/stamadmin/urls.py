@@ -68,6 +68,26 @@ urlpatterns = [
         name="admin-category-delete"
     ),
 
+
+    path(
+        "categories/<int:category_id>/soft-delete/",
+        views.category_soft_delete,
+        name="admin-category-soft-delete"
+    ),
+
+    path(
+        "categories/<int:category_id>/restore/",
+        views.category_restore,
+        name="admin-category-restore"
+    ),
+
+    path(
+    "categories/<int:category_id>/games/",
+    views.category_games,
+    name="admin-category-games"
+),
+
+
     path("games/create/", views.create_game, name="create-game"),
 
 

@@ -50,6 +50,8 @@ from accounts.utils.account_moderation import (
 )
 
 
+from accounts.permissions import IsCustomerAccountAllowed
+
 
 
 
@@ -672,7 +674,7 @@ def customer_logout(request):
 
 
 @api_view(["GET", "PATCH"])
-@permission_classes([IsAuthenticated])
+@permission_classes([IsAuthenticated,IsCustomerAccountAllowed])
 def customer_profile(request):
 
     user = request.user

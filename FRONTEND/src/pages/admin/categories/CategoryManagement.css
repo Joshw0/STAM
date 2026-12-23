@@ -761,3 +761,436 @@
         display: none;
     }
 }
+
+
+
+/* Category restore action */
+
+.category-action-restore {
+    border: none;
+    background: transparent;
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-action-restore:hover {
+    color: #7dd3fc;
+}
+
+.category-action-restore:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Permanent delete modal */
+
+.category-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.category-delete-modal {
+    width: 100%;
+    max-width: 540px;
+    background: #171923;
+    border: 1px solid #343746;
+    border-radius: 14px;
+    color: #fff;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.category-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 22px;
+    border-bottom: 1px solid #343746;
+}
+
+.category-modal-header h4 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.category-modal-header p {
+    color: #9ca3af;
+    margin: 0;
+    font-size: 13px;
+}
+
+.category-modal-header button {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.category-modal-body {
+    padding: 22px;
+}
+
+.category-delete-warning {
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.category-delete-warning strong {
+    color: #fbbf24;
+    font-size: 14px;
+}
+
+.category-delete-warning p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+.category-delete-option {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #343746;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.category-delete-option input {
+    margin-top: 4px;
+    accent-color: #38bdf8;
+}
+
+.category-delete-option strong {
+    font-size: 14px;
+    display: block;
+}
+
+.category-delete-option p {
+    color: #9ca3af;
+    font-size: 12px;
+    margin: 6px 0 0;
+    line-height: 1.5;
+}
+
+.category-delete-option.danger-option {
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.category-delete-option.danger-option input {
+    accent-color: #ef4444;
+}
+
+.category-delete-option.danger-option strong {
+    color: #f87171;
+}
+
+.category-reassign-select {
+    margin: 0 0 18px 30px;
+}
+
+.category-reassign-select label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+.category-reassign-select select {
+    background: #222635;
+    color: #fff;
+    border-color: #41465a;
+}
+
+.category-reassign-select small {
+    display: block;
+    color: #f87171;
+    margin-top: 7px;
+}
+
+.category-modal-footer {
+    padding: 17px 22px;
+    border-top: 1px solid #343746;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.category-modal-cancel,
+.category-modal-confirm {
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-modal-cancel {
+    background: #303443;
+    border: 1px solid #44495a;
+    color: #fff;
+}
+
+.category-modal-confirm {
+    background: #dc2626;
+    border: 1px solid #dc2626;
+    color: #fff;
+}
+
+.category-modal-confirm:hover {
+    background: #b91c1c;
+}
+
+.category-modal-confirm:disabled,
+.category-modal-cancel:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+
+    .category-delete-modal {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .category-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .category-modal-footer button {
+        width: 100%;
+    }
+}
+
+
+
+/* =========================================
+   ASSOCIATED GAMES IN DELETE MODAL
+========================================= */
+
+.category-associated-games {
+    margin-bottom: 22px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+}
+
+.category-associated-games-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.category-associated-games-heading h5 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.category-associated-games-heading p {
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+}
+
+.category-associated-games-heading > span {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.category-associated-games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 310px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.category-associated-games-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.category-associated-games-list::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+.category-associated-game {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+}
+
+.category-associated-game-image {
+    width: 52px;
+    height: 65px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #292929;
+}
+
+.category-associated-game-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-game-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.category-associated-game-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.category-associated-game-info > strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.category-associated-game-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.category-associated-game-meta > span:not(.category-status) {
+    color: #999;
+    font-size: 11px;
+}
+
+.category-associated-game-info > small {
+    color: #ccc;
+    font-size: 12px;
+}
+
+.category-game-details-btn {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.category-game-details-btn:hover {
+    background: #fff;
+    color: #111;
+}
+
+.category-games-loading,
+.category-games-empty,
+.category-games-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 90px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.category-games-error {
+    flex-direction: column;
+    color: #ff7777;
+}
+
+.category-games-error button {
+    padding: 5px 12px;
+    border: 1px solid #666;
+    border-radius: 5px;
+    background: transparent;
+    color: #fff;
+}
+
+.category-games-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    color: #999;
+    font-size: 12px;
+}
+
+.category-games-pagination > div {
+    display: flex;
+    gap: 6px;
+}
+
+.category-games-pagination button {
+    padding: 5px 9px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background: transparent;
+    color: #fff;
+    font-size: 11px;
+}
+
+.category-games-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+
+    .category-associated-game {
+        flex-wrap: wrap;
+    }
+
+    .category-game-details-btn {
+        margin-left: auto;
+    }
+
+    .category-games-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

@@ -1,0 +1,226 @@
+
+.image-crop-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.image-crop-modal {
+    width: min(1000px, 100%);
+    max-height: 95vh;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+.image-crop-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.image-crop-header h4 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+    color: #222;
+}
+
+.image-crop-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #777;
+}
+
+.image-crop-close {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    line-height: 1;
+    color: #555;
+    cursor: pointer;
+}
+
+.image-crop-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.cropper-workspace {
+    position: relative;
+    width: 100%;
+    height: min(58vh, 540px);
+    min-height: 250px;
+    background: #171717;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+/* Cropper overrides */
+.cropper-workspace .cropper-container {
+    width: 100%;
+    height: 100%;
+}
+
+.cropper-workspace .cropper-view-box {
+    outline: 1px solid #fff;
+    outline-color: rgba(255, 255, 255, 0.9);
+}
+
+.cropper-workspace .cropper-line,
+.cropper-workspace .cropper-point {
+    background-color: #fff;
+}
+
+.cropper-workspace .cropper-point {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+}
+
+.cropper-workspace .cropper-dashed {
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.crop-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0 8px;
+}
+
+.crop-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.crop-toolbar-group span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin-right: 5px;
+}
+
+.crop-toolbar-group button {
+    border: 1px solid #ddd;
+    background: #f6f6f6;
+    color: #333;
+    border-radius: 6px;
+    padding: 8px 13px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.crop-toolbar-group button:hover {
+    background: #eaeaea;
+}
+
+.crop-toolbar-group button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.crop-instruction {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #777;
+}
+
+.image-crop-footer {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid #e5e5e5;
+    background: #fff;
+}
+
+.image-crop-footer button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.image-crop-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.crop-cancel-btn {
+    background: #6c757d;
+    color: #fff;
+}
+
+.crop-original-btn {
+    background: #198754;
+    color: #fff;
+}
+
+.crop-apply-btn {
+    background: #6c5ce7;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .image-crop-overlay {
+        padding: 8px;
+    }
+
+    .image-crop-modal {
+        max-height: 96vh;
+    }
+
+    .image-crop-header {
+        padding: 12px 14px;
+    }
+
+    .image-crop-header h4 {
+        font-size: 17px;
+    }
+
+    .image-crop-body {
+        padding: 12px;
+    }
+
+    .cropper-workspace {
+        height: 45vh;
+        min-height: 220px;
+    }
+
+    .crop-toolbar {
+        justify-content: center;
+    }
+
+    .crop-instruction {
+        text-align: center;
+    }
+
+    .image-crop-footer {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .image-crop-footer button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}

@@ -27,6 +27,8 @@ from .models import (
     GamePlatform
 )
 
+from customer.models import CartItem, WishlistItem
+
 from .serializers import (
     AdminCustomerListSerializer,
     AdminCustomerDetailSerializer,
@@ -441,31 +443,7 @@ def customer_account_action(request, customer_id):
                 update_fields=["status", "updated_at"]
             )
 
-            # Deactivation also disables Django login.
 
-            if action == "deactivate":
-
-                customer.is_active = False
-
-                customer.save(
-                    update_fields=["is_active"]
-                )
-
-                # Revoke all existing customer tokens.
-
-                Token.objects.filter(
-                    user=customer
-                ).delete()
-
-            elif action == "activate":
-
-                if previous_status == "deactivated":
-
-                    customer.is_active = True
-
-                    customer.save(
-                        update_fields=["is_active"]
-                    )
 
             CustomerAccountAuditLog.objects.create(
                 customer=customer,
@@ -582,6 +560,72 @@ def category_list(request):
     return paginator.get_paginated_response({
         "success": True,
         "categories": serializer.data,
+    })
+
+
+
+
+# --------------------------------------------------
+# GET ASSOCIATED GAMES OF A CATEGORY
+# --------------------------------------------------
+
+@api_view(["GET"])
+@authentication_classes([AdminTokenAuthentication])
+@permission_classes([IsSTAMAdmin])
+def category_games(request, category_id):
+
+    try:
+        category = GameCategory.objects.get(
+            pk=category_id
+        )
+
+    except GameCategory.DoesNotExist:
+        return category_error(
+            "Category not found.",
+            status.HTTP_404_NOT_FOUND
+        )
+
+    games = Game.objects.filter(
+        category=category
+    ).order_by("-created_at")
+
+    paginator = CategoryPagination()
+
+    page = paginator.paginate_queryset(
+        games,
+        request
+    )
+
+    game_list = []
+
+    for game in page:
+
+        cover_image_url = None
+
+        if game.cover_image:
+            cover_image_url = request.build_absolute_uri(
+                game.cover_image.url
+            )
+
+        game_list.append({
+            "id": game.id,
+            "title": game.title,
+            "slug": game.slug,
+            "status": game.status,
+            "is_active": game.is_active,
+            "cover_image": cover_image_url,
+            "regular_price": str(game.regular_price),
+            "discounted_price": str(game.discounted_price),
+            "created_at": game.created_at,
+        })
+
+    return paginator.get_paginated_response({
+        "success": True,
+        "category": {
+            "id": category.id,
+            "name": category.name,
+        },
+        "games": game_list,
     })
 
 
@@ -731,42 +775,230 @@ def category_update(request, category_id):
 
 
 # --------------------------------------------------
-# 5. CATEGORY DELETE
+# 6. CATEGORY SOFT DELETE
 # --------------------------------------------------
+
+@api_view(["POST"])
+@authentication_classes([AdminTokenAuthentication])
+@permission_classes([IsSTAMAdmin])
+def category_soft_delete(request, category_id):
+
+    try:
+        with transaction.atomic():
+
+            category = GameCategory.objects.select_for_update().get(
+                pk=category_id
+            )
+
+            if category.status == GameCategory.Status.INACTIVE:
+                return category_error(
+                    "Category is already inactive.",
+                    status.HTTP_400_BAD_REQUEST
+                )
+
+            category.status = GameCategory.Status.INACTIVE
+            category.save(update_fields=["status"])
+
+        return Response({
+            "success": True,
+            "message": "Category moved to inactive successfully."
+        })
+
+    except GameCategory.DoesNotExist:
+        return category_error(
+            "Category not found.",
+            status.HTTP_404_NOT_FOUND
+        )
+
+
+# --------------------------------------------------
+# 7. RESTORE CATEGORY
+# --------------------------------------------------
+
+@api_view(["POST"])
+@authentication_classes([AdminTokenAuthentication])
+@permission_classes([IsSTAMAdmin])
+def category_restore(request, category_id):
+
+    try:
+        with transaction.atomic():
+
+            category = GameCategory.objects.select_for_update().get(
+                pk=category_id
+            )
+
+            if category.status == GameCategory.Status.ACTIVE:
+                return category_error(
+                    "Category is already active.",
+                    status.HTTP_400_BAD_REQUEST
+                )
+
+            category.status = GameCategory.Status.ACTIVE
+            category.save(update_fields=["status"])
+
+        return Response({
+            "success": True,
+            "message": "Category restored successfully."
+        })
+
+    except GameCategory.DoesNotExist:
+        return category_error(
+            "Category not found.",
+            status.HTTP_404_NOT_FOUND
+        )
+
+
+# --------------------------------------------------
+# 8. PERMANENT CATEGORY DELETE
+# --------------------------------------------------
+
 
 @api_view(["DELETE"])
 @authentication_classes([AdminTokenAuthentication])
 @permission_classes([IsSTAMAdmin])
 def category_delete(request, category_id):
 
-    try:
+    action = request.data.get("action")
+    target_category_id = request.data.get("target_category_id")
 
-        category = GameCategory.objects.get(
-            pk=category_id
-        )
+    try:
+        with transaction.atomic():
+
+            category = GameCategory.objects.select_for_update().get(
+                pk=category_id
+            )
+
+            games = Game.objects.select_for_update().filter(
+                category=category
+            )
+
+            game_count = games.count()
+
+            # No associated games
+            if game_count == 0:
+                category.delete()
+
+                return Response({
+                    "success": True,
+                    "message": "Category permanently deleted."
+                })
+
+            # Ask admin what to do with associated games
+            if action not in ["reassign", "delete_games"]:
+
+                return Response({
+                    "success": False,
+                    "message": "This category contains associated games.",
+                    "game_count": game_count,
+                    "actions": ["reassign", "delete_games"]
+                }, status=status.HTTP_409_CONFLICT)
+
+            # --------------------------------------
+            # OPTION 1: REASSIGN GAMES
+            # --------------------------------------
+
+            if action == "reassign":
+
+                if not target_category_id:
+                    return category_error(
+                        "Please select another category.",
+                        status.HTTP_400_BAD_REQUEST
+                    )
+
+                if str(target_category_id) == str(category_id):
+                    return category_error(
+                        "Cannot select the same category.",
+                        status.HTTP_400_BAD_REQUEST
+                    )
+
+                target_category = GameCategory.objects.filter(
+                    pk=target_category_id,
+                    status=GameCategory.Status.ACTIVE
+                ).first()
+
+                if not target_category:
+                    return category_error(
+                        "Selected category does not exist or is inactive.",
+                        status.HTTP_404_NOT_FOUND
+                    )
+
+                games.update(category=target_category)
+
+            # --------------------------------------
+            # OPTION 2: DELETE ASSOCIATED GAMES
+            # --------------------------------------
+
+            elif action == "delete_games":
+
+                # Collect physical files before deleting database records.
+                files_to_delete = []
+
+                for game in games:
+
+                    # Game cover and banner
+                    for field_name in ["cover_image", "banner_image"]:
+                        file_field = getattr(game, field_name, None)
+
+                        if file_field and file_field.name:
+                            files_to_delete.append(
+                                (file_field.storage, file_field.name)
+                            )
+
+                    # Gallery images
+                    for gallery_image in game.gallery_images.all():
+                        if gallery_image.image and gallery_image.image.name:
+                            files_to_delete.append(
+                                (
+                                    gallery_image.image.storage,
+                                    gallery_image.image.name
+                                )
+                            )
+
+                    # Installer files
+                    for installer in game.installers.all():
+                        if installer.file and installer.file.name:
+                            files_to_delete.append(
+                                (
+                                    installer.file.storage,
+                                    installer.file.name
+                                )
+                            )
+
+                # Delete database records.
+                # CASCADE automatically removes:
+                # CustomerReview, CartItem, WishlistItem,
+                # GameGalleryImage and GameInstaller records,
+                # provided their Game foreign keys use CASCADE.
+
+                games.delete()
+
+                # Delete physical files only after DB transaction commits.
+                for storage, file_name in files_to_delete:
+                    transaction.on_commit(
+                        lambda s=storage, n=file_name: s.delete(n)
+                    )
+
+            # Delete the now-empty category.
+            category.delete()
+
+        return Response({
+            "success": True,
+            "message": (
+                "Category and associated games permanently deleted."
+                if action == "delete_games"
+                else "Games reassigned and category permanently deleted."
+            )
+        })
 
     except GameCategory.DoesNotExist:
-
         return category_error(
             "Category not found.",
             status.HTTP_404_NOT_FOUND
         )
 
-    try:
-
-        with transaction.atomic():
-
-            category.delete()
-
-        return Response({
-            "success": True,
-            "message": "Category deleted successfully.",
-        })
-
     except ProtectedError:
-
         return category_error(
-            "This category cannot be deleted because games are linked to it.",
+            "Category cannot be deleted because other records are still linked to it.",
             status.HTTP_409_CONFLICT
         )
 

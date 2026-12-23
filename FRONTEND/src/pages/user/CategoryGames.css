@@ -1,0 +1,396 @@
+
+.category-games-page {
+    min-height: 100vh;
+    background: #101014;
+    color: #fff;
+}
+
+.category-games-container {
+    width: min(1200px, 92%);
+    margin: auto;
+    padding: 35px 0 70px;
+}
+
+.category-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.category-back-btn:hover {
+    color: #fff;
+}
+
+.category-games-hero {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #20202a, #17171d);
+    margin-bottom: 35px;
+}
+
+.category-hero-image {
+    position: absolute;
+    inset: 0;
+}
+
+.category-hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(16, 16, 20, 0.98) 5%,
+        rgba(16, 16, 20, 0.82) 45%,
+        rgba(16, 16, 20, 0.25) 100%
+    );
+}
+
+.category-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    padding: 45px;
+}
+
+.category-hero-label {
+    color: #55c9a5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.category-hero-content h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 12px 0;
+    font-weight: 800;
+}
+
+.category-hero-content p {
+    color: #c2c2c8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.category-game-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #55c9a5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-games-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.category-game-search,
+.category-game-sort {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1b1b22;
+    border: 1px solid #303039;
+    border-radius: 8px;
+    color: #aaa;
+    padding: 0 15px;
+    height: 48px;
+}
+
+.category-game-search {
+    flex: 1;
+    max-width: 550px;
+}
+
+.category-game-search input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+}
+
+.category-game-search input::placeholder {
+    color: #777;
+}
+
+.category-game-sort select {
+    background: transparent;
+    color: #ddd;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.category-game-sort select option {
+    background: #1b1b22;
+    color: #fff;
+}
+
+.category-games-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.category-games-heading h2 {
+    font-size: 23px;
+    margin: 0 0 7px;
+}
+
+.category-games-heading p {
+    font-size: 13px;
+    color: #888;
+    margin: 0;
+}
+
+.category-games-heading > span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.category-games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.category-game-card {
+    background: #1a1a21;
+    border: 1px solid #292932;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.category-game-card:hover {
+    transform: translateY(-5px);
+    border-color: #55c9a5;
+}
+
+.category-game-cover {
+    position: relative;
+    height: 190px;
+    background: #25252d;
+}
+
+.category-game-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-game-discount {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #55c9a5;
+    color: #101014;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 9px;
+    border-radius: 4px;
+}
+
+.category-game-info {
+    padding: 15px;
+}
+
+.category-game-info h3 {
+    font-size: 15px;
+    margin: 0 0 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.category-game-developer {
+    font-size: 12px;
+    color: #888;
+    margin: 0 0 16px;
+}
+
+.category-game-price {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.category-game-price del {
+    color: #777;
+    font-size: 12px;
+}
+
+.category-game-price strong {
+    color: #55c9a5;
+    font-size: 14px;
+}
+
+.category-games-message {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #888;
+    text-align: center;
+}
+
+.category-games-message h3 {
+    color: #fff;
+    margin: 0;
+}
+
+.category-games-message p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.category-loading-icon {
+    animation: category-spin 1s linear infinite;
+}
+
+@keyframes category-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.category-error {
+    color: #e17b7b;
+}
+
+.category-error button {
+    padding: 9px 18px;
+    background: #55c9a5;
+    color: #101014;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.category-games-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.category-games-pagination button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #22222a;
+    border: 1px solid #383842;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.category-games-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.category-games-pagination span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .category-games-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .category-games-container {
+        width: 94%;
+    }
+
+    .category-games-hero {
+        min-height: 230px;
+    }
+
+    .category-hero-content {
+        padding: 25px;
+    }
+
+    .category-games-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-game-search {
+        max-width: none;
+    }
+
+    .category-game-sort {
+        justify-content: space-between;
+    }
+
+    .category-games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-game-cover {
+        height: 150px;
+    }
+
+    .category-game-info {
+        padding: 11px;
+    }
+
+    .category-games-heading h2 {
+        font-size: 19px;
+    }
+
+    .category-games-pagination {
+        gap: 12px;
+    }
+
+    .category-games-pagination button {
+        padding: 9px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .category-games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-game-cover {
+        height: 190px;
+    }
+}

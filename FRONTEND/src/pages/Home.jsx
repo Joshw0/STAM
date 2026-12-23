@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -10,42 +10,276 @@ import {
     ArrowRight
 } from "lucide-react";
 
+import CustomerNavbar from "../components/customer/CustomerNavbar";
+import customerApi from "../services/customerApi";
+
 import "./Home.css";
 
 function Home() {
+
+    const [isAuthenticated, setIsAuthenticated] = useState(
+        () =>
+            Boolean(localStorage.getItem("user_token")) &&
+            sessionStorage.getItem("account_suspended") !== "true"
+    );
+
+    const [isAccountSuspended, setIsAccountSuspended] = useState(
+        () => sessionStorage.getItem("account_suspended") === "true"
+    );
+
+    const [suspensionInfo, setSuspensionInfo] = useState(() => {
+        try {
+            return JSON.parse(
+                sessionStorage.getItem("account_suspended_info")
+            );
+        } catch {
+            return null;
+        }
+    });
+
+
+    // UPDATE NAVBAR WHEN AUTHENTICATION CHANGES
+    useEffect(() => {
+
+        const updateAuthStatus = () => {
+
+            const suspended =
+                sessionStorage.getItem("account_suspended") === "true";
+
+            const authenticated =
+                Boolean(localStorage.getItem("user_token")) &&
+                !suspended;
+
+            setIsAuthenticated(authenticated);
+            setIsAccountSuspended(suspended);
+
+            try {
+                setSuspensionInfo(
+                    JSON.parse(
+                        sessionStorage.getItem("account_suspended_info")
+                    )
+                );
+            } catch {
+                setSuspensionInfo(null);
+            }
+        };
+
+        window.addEventListener(
+            "customerAuthChanged",
+            updateAuthStatus
+        );
+
+        return () => {
+            window.removeEventListener(
+                "customerAuthChanged",
+                updateAuthStatus
+            );
+        };
+
+    }, []);
+
+
+    // AUTOMATICALLY CHECK ACCOUNT REACTIVATION
+    useEffect(() => {
+
+        let isMounted = true;
+        let isChecking = false;
+
+        const checkAccountStatus = async () => {
+
+            const suspended =
+                sessionStorage.getItem("account_suspended") === "true";
+
+            const token = localStorage.getItem("user_token");
+
+            if (!suspended || !token || isChecking) {
+                return;
+            }
+
+            isChecking = true;
+
+            try {
+
+                // Active account returns HTTP 200
+                await customerApi.get("/accounts/profile/");
+
+                if (!isMounted) return;
+
+                // Account has been reactivated
+                sessionStorage.removeItem("account_suspended");
+                sessionStorage.removeItem("account_suspended_info");
+
+                // Remove old token so user can login again
+                localStorage.removeItem("user_token");
+                localStorage.removeItem("customer");
+
+                setIsAccountSuspended(false);
+                setSuspensionInfo(null);
+                setIsAuthenticated(false);
+
+                window.dispatchEvent(
+                    new Event("customerAuthChanged")
+                );
+
+            } catch (error) {
+
+                const statusCode = error.response?.status;
+                const responseData = error.response?.data;
+
+                // Account is still suspended
+                if (statusCode === 403) {
+
+                    const suspensionData =
+                        responseData?.code === "ACCOUNT_SUSPENDED"
+                            ? responseData
+                            : responseData?.detail?.code === "ACCOUNT_SUSPENDED"
+                                ? responseData.detail
+                                : null;
+
+                    if (suspensionData && isMounted) {
+
+                        sessionStorage.setItem(
+                            "account_suspended_info",
+                            JSON.stringify(suspensionData)
+                        );
+
+                        setSuspensionInfo(suspensionData);
+                    }
+
+                    return;
+                }
+
+                // Token expired or invalid
+                if (statusCode === 401 && isMounted) {
+
+                    localStorage.removeItem("user_token");
+                    localStorage.removeItem("customer");
+
+                    sessionStorage.removeItem("account_suspended");
+                    sessionStorage.removeItem("account_suspended_info");
+
+                    setIsAccountSuspended(false);
+                    setSuspensionInfo(null);
+                    setIsAuthenticated(false);
+
+                    window.dispatchEvent(
+                        new Event("customerAuthChanged")
+                    );
+
+                    return;
+                }
+
+                console.error(
+                    "Account status check failed:",
+                    responseData || error.message
+                );
+
+            } finally {
+
+                isChecking = false;
+
+            }
+        };
+
+        // Check immediately when Home loads
+        checkAccountStatus();
+
+        // Check every 15 seconds
+        const interval = setInterval(
+            checkAccountStatus,
+            15000
+        );
+
+        return () => {
+            isMounted = false;
+            clearInterval(interval);
+        };
+
+    }, []);
+
+
     return (
+
         <div className="home-page">
 
             {/* NAVBAR */}
 
-            <nav className="home-navbar">
+            {isAuthenticated ? (
 
-                <Link to="/" className="home-logo">
-                    <Gamepad2 size={25} strokeWidth={2} />
-                    <span>STAM</span>
-                </Link>
+                <CustomerNavbar />
 
-                <div className="nav-center">
-                    <a href="#home" className="active">Home</a>
-                    <a href="#store">Store</a>
-                    <a href="#about">About</a>
-                </div>
+            ) : (
 
-                <div className="nav-actions">
+                <nav className="home-navbar">
 
-                    <Link to="/login" className="nav-login">
-                        Login
+                    <Link to="/" className="home-logo">
+                        <Gamepad2 size={25} strokeWidth={2} />
+                        <span>STAM</span>
                     </Link>
 
-                    <Link to="/register" className="nav-signup">
-                        Sign Up
-                        <ArrowRight size={15} />
-                    </Link>
+                    <div className="nav-center">
+                        <a href="#home" className="active">Home</a>
+                        <a href="#store">Store</a>
+                        <a href="#about">About</a>
+                    </div>
 
-                </div>
+                    {isAccountSuspended && suspensionInfo ? (
 
-            </nav>
+                        <div className="suspended-nav">
 
+                            <div className="suspended-details">
+
+                                <strong>
+                                    {suspensionInfo.message ||
+                                        "Your account is suspended."}
+                                </strong>
+
+                                <p>
+                                    Reason: {suspensionInfo.reason ||
+                                        "No reason provided."}
+                                </p>
+
+                            </div>
+
+                            <div className="suspended-actions">
+
+                                <Link
+                                    to="/login"
+                                    className="nav-login"
+                                >
+                                    Try Login
+                                </Link>
+
+                                <button
+                                    type="button"
+                                    className="nav-help"
+                                >
+                                    Help
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    ) : (
+
+                        <div className="nav-actions">
+
+                            <Link to="/login" className="nav-login">
+                                Login
+                            </Link>
+
+                            <Link to="/register" className="nav-signup">
+                                Sign Up <ArrowRight size={15} />
+                            </Link>
+
+                        </div>
+
+                    )}
+
+                </nav>
+
+            )}
 
             {/* MAIN CONTENT */}
 
@@ -91,13 +325,14 @@ function Home() {
 
                         <div className="hero-note">
                             <ShieldCheck size={15} />
-                            <span>A better place for your gaming collection</span>
+                            <span>
+                                A better place for your gaming collection
+                            </span>
                         </div>
 
                     </div>
 
                 </section>
-
 
                 {/* FEATURES */}
 
@@ -119,10 +354,7 @@ function Home() {
 
                     </div>
 
-
                     <div className="feature-grid">
-
-                        {/* FEATURE 1 */}
 
                         <div className="feature-card">
 
@@ -140,9 +372,6 @@ function Home() {
 
                         </div>
 
-
-                        {/* FEATURE 2 */}
-
                         <div className="feature-card">
 
                             <div className="feature-icon">
@@ -158,9 +387,6 @@ function Home() {
                             </p>
 
                         </div>
-
-
-                        {/* FEATURE 3 */}
 
                         <div className="feature-card">
 
@@ -183,7 +409,6 @@ function Home() {
                 </section>
 
             </main>
-
 
             {/* FOOTER */}
 
@@ -212,6 +437,7 @@ function Home() {
             </footer>
 
         </div>
+
     );
 }
 

@@ -518,3 +518,39 @@
         width: 100%;
     }
 }
+
+
+
+.game-edit-image-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 12px 0 18px;
+}
+
+.game-edit-image-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.game-edit-image-btn:hover {
+    background: #334155;
+    border-color: #94a3b8;
+}
+
+.game-edit-image-btn:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}

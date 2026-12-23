@@ -1,0 +1,1302 @@
+/* =========================================
+   STAM GAME DETAILS
+========================================= */
+
+.game-details-page {
+    /* Height of the sticky customer navbar (70px on tablet/mobile, see below) */
+    --gd-nav-offset: 80px;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #100e17;
+    color: #eeeaf5;
+    font-family: "Instrument Sans", "Inter", "Segoe UI", sans-serif;
+    overflow-x: clip; /* safety net against sideways scrolling */
+}
+
+.game-details-page * {
+    box-sizing: border-box;
+}
+
+.game-details-page a {
+    text-decoration: none;
+}
+
+/* Same width + side gutters as the navbar (tokens come from CustomerNavbar.css) */
+.game-details-container {
+    width: 100%;
+    max-width: var(--stam-container-max, 1440px);
+    margin: 0 auto;
+    padding: 28px var(--stam-gutter, 5%) 80px;
+}
+
+/* Keyboard focus (existing accent colour) */
+
+.game-details-page a:focus-visible,
+.game-details-page button:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   LOADING / ERROR
+========================================= */
+
+.game-details-loading,
+.game-details-error {
+    min-height: 70vh;
+    padding: 32px var(--stam-gutter, 5%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    color: #b5a0e9;
+}
+
+.game-details-loading p,
+.game-details-error p {
+    margin: 0;
+    color: #a59bad;
+    font-size: 14px;
+}
+
+.game-details-error h2 {
+    margin: 0;
+}
+
+.game-details-spinner {
+    width: 42px;
+    height: 42px;
+    border: 3px solid #393044;
+    border-top-color: #a78bfa;
+    border-radius: 50%;
+    animation: gd-spin 0.8s linear infinite;
+}
+
+@keyframes gd-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.game-back-button {
+    min-height: 44px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #a78bfa;
+    color: #17121f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.gd-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-bottom: 28px;
+    color: #777183;
+    font-size: 12px;
+}
+
+.gd-breadcrumb a {
+    color: #aaa0ba;
+    transition: color 0.2s ease;
+}
+
+.gd-breadcrumb a:hover {
+    color: #c5a9ff;
+}
+
+.gd-breadcrumb-current {
+    max-width: 100%;
+    overflow: hidden;
+    color: #e9e2f4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================
+   GAME HEADER
+========================================= */
+
+.gd-header {
+    margin-bottom: 28px;
+}
+
+.gd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.gd-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid #423650;
+    border-radius: 5px;
+    background: #211a2b;
+    color: #c6b5e9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.gd-header h1 {
+    margin: 0 0 20px;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.gd-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 45px;
+    margin-bottom: 20px;
+}
+
+.gd-meta > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.gd-meta span {
+    color: #81798f;
+    font-size: 12px;
+}
+
+.gd-meta strong {
+    color: #ded6e9;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   STAR RATING
+========================================= */
+
+.gd-star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.gd-stars {
+    display: flex;
+    gap: 2px;
+}
+
+.gd-star {
+    color: #514b5c;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.gd-star.active {
+    color: #f4b942;
+}
+
+.gd-star-rating strong {
+    color: #f5c66d;
+    font-size: 13px;
+}
+
+.gd-header-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 13px;
+    padding-top: 16px;
+    border-top: 1px solid #292332;
+}
+
+.gd-header-rating > span {
+    color: #a39aac;
+    font-size: 12px;
+}
+
+.gd-header-rating a {
+    color: #b69af0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gd-header-rating a:hover {
+    color: #d1bfff;
+}
+
+/* =========================================
+   GALLERY
+========================================= */
+
+.gd-gallery-section {
+    margin-bottom: 44px;
+}
+
+.gd-gallery-main {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 570px;
+    overflow: hidden;
+    border: 1px solid #30283b;
+    border-radius: 12px;
+    background: #1c1725;
+}
+
+.gd-gallery-main > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gd-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    color: #81798f;
+    font-size: 13px;
+    text-align: center;
+}
+
+.gd-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    padding: 0 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(15, 12, 21, 0.75);
+    color: white;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.gd-gallery-arrow:hover {
+    background: #9475d4;
+}
+
+.gd-gallery-arrow.previous {
+    left: 16px;
+}
+
+.gd-gallery-arrow.next {
+    right: 16px;
+}
+
+/* 16:9 thumbnails so screenshots are never squashed */
+.gd-gallery-thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+}
+
+.gd-gallery-thumbnails button {
+    flex: 0 0 128px;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 7px;
+    background: #211a2b;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.gd-gallery-thumbnails button:hover,
+.gd-gallery-thumbnails button.active {
+    border-color: #a78bfa;
+}
+
+.gd-gallery-thumbnails img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* =========================================
+   DETAILS LAYOUT
+========================================= */
+
+.gd-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 40px;
+}
+
+.gd-main-content {
+    min-width: 0;
+}
+
+.gd-section {
+    margin-bottom: 40px;
+}
+
+.gd-section:last-child {
+    margin-bottom: 0;
+}
+
+.gd-section h2,
+.gd-reviews-heading h2,
+.gd-similar-heading h2 {
+    margin: 0 0 18px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+}
+
+.gd-description {
+    margin: 0;
+    color: #aaa2b5;
+    font-size: 14px;
+    line-height: 1.85;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   KEY FEATURES
+========================================= */
+
+.gd-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.gd-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 15px;
+    border: 1px solid #30283b;
+    border-radius: 8px;
+    background: #191521;
+    color: #c8bed8;
+    font-size: 13px;
+}
+
+.gd-feature-item > span {
+    flex-shrink: 0;
+    color: #b69af0;
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* =========================================
+   PLATFORMS
+========================================= */
+
+.gd-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gd-platforms span {
+    padding: 12px 18px;
+    border: 1px solid #383044;
+    border-radius: 7px;
+    background: #1b1723;
+    color: #cfc5dc;
+    font-size: 13px;
+}
+
+.gd-platforms p {
+    margin: 0;
+    color: #898194;
+    font-size: 13px;
+}
+
+/* =========================================
+   SYSTEM REQUIREMENTS
+========================================= */
+
+.gd-requirements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+.gd-requirements-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #342b40;
+    border-radius: 9px;
+    background: #191521;
+}
+
+.gd-requirements-card h3 {
+    margin: 0 0 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #342b40;
+    color: #c6adf5;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.gd-requirements-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gd-requirement-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.gd-requirement-item span {
+    color: #8f869c;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.gd-requirement-item strong {
+    color: #d8d0e2;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.gd-requirements-empty,
+.gd-requirements-text {
+    margin: 0;
+    color: #a69daf;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PURCHASE CARD
+========================================= */
+
+.gd-purchase-card {
+    /* stays below the sticky navbar instead of sliding under it */
+    position: sticky;
+    top: calc(var(--gd-nav-offset) + 24px);
+    padding: 19px;
+    border: 1px solid #42354f;
+    border-radius: 12px;
+    background: linear-gradient(
+        155deg,
+        #211a2c,
+        #17131e
+    );
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+}
+
+.gd-purchase-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #292235;
+}
+
+.gd-purchase-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.gd-availability {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+    color: #6fe0a8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gd-availability span {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #4bd594;
+    box-shadow: 0 0 10px rgba(75, 213, 148, 0.4);
+}
+
+.gd-digital-key {
+    margin: 0 0 18px;
+    color: #8f879c;
+    font-size: 12px;
+}
+
+.gd-purchase-card h3 {
+    margin: 0 0 16px;
+    color: #f2edf9;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.gd-price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.gd-price > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gd-price del {
+    color: #82798e;
+    font-size: 13px;
+}
+
+.gd-price strong {
+    color: #fff;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.gd-discount {
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: #4dd69a;
+    color: #10261c;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.gd-purchase-message {
+    margin: 0 0 12px;
+    color: #ff9299;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Three full-width buttons, one consistent height */
+.gd-cart-button,
+.gd-buy-button,
+.gd-wishlist-button {
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 10px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.gd-cart-button {
+    border: 1px solid #b69af0;
+    background: #b69af0;
+    color: #17121f;
+}
+
+.gd-buy-button {
+    border: 1px solid #765e9b;
+    background: #332542;
+    color: #e6d9ff;
+}
+
+.gd-wishlist-button {
+    border: 1px solid #40364c;
+    background: transparent;
+    color: #c6b7dd;
+}
+
+.gd-cart-button:hover:not(:disabled) {
+    border-color: #c5a9ff;
+    background: #c5a9ff;
+}
+
+.gd-buy-button:hover:not(:disabled) {
+    border-color: #a78bfa;
+}
+
+.gd-wishlist-button:hover:not(:disabled) {
+    border-color: #765e9b;
+    color: #e6d9ff;
+}
+
+.gd-cart-button:disabled,
+.gd-buy-button:disabled,
+.gd-wishlist-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.gd-purchase-divider {
+    height: 1px;
+    margin: 16px 0;
+    background: #393044;
+}
+
+.gd-game-information {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gd-game-information > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.gd-game-information span {
+    flex-shrink: 0;
+    color: #91889e;
+    font-size: 12px;
+}
+
+.gd-game-information strong {
+    min-width: 0;
+    color: #d8cde6;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CUSTOMER REVIEWS
+========================================= */
+
+.gd-reviews-section {
+    margin-top: 72px;
+    padding-top: 36px;
+    border-top: 1px solid #30283b;
+    /* lets the "Read player reviews" anchor stop below the sticky navbar */
+    scroll-margin-top: calc(var(--gd-nav-offset) + 16px);
+}
+
+.gd-reviews-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 15px;
+    margin-bottom: 28px;
+}
+
+.gd-reviews-heading h2 {
+    margin-bottom: 6px;
+}
+
+.gd-reviews-heading p {
+    margin: 0;
+    color: #93899f;
+    font-size: 13px;
+}
+
+.gd-reviews-heading > span {
+    color: #b9a8d7;
+    font-size: 13px;
+}
+
+.gd-reviews-loading {
+    padding: 30px;
+    color: #a89db7;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Rating summary */
+
+.gd-review-summary {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 45px;
+    align-items: center;
+    padding: 26px;
+    margin-bottom: 28px;
+    border: 1px solid #342b40;
+    border-radius: 11px;
+    background: #191521;
+}
+
+.gd-average-rating {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.gd-average-rating > strong {
+    color: #fff;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.gd-average-rating .gd-star {
+    font-size: 17px;
+}
+
+.gd-average-rating > span {
+    color: #8f869a;
+    font-size: 12px;
+}
+
+.gd-rating-distribution {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gd-rating-row {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 12px;
+}
+
+.gd-rating-row > span {
+    color: #bcb2ca;
+    font-size: 12px;
+}
+
+.gd-rating-row > span:last-child {
+    text-align: right;
+}
+
+.gd-rating-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #383043;
+}
+
+.gd-rating-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #a78bfa, #d1b5ff);
+    transition: width 0.4s ease;
+}
+
+/* Review card */
+
+.gd-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gd-review-card {
+    padding: 22px;
+    border: 1px solid #342b40;
+    border-radius: 10px;
+    background: #191521;
+    transition: border-color 0.2s ease;
+}
+
+.gd-review-card:hover {
+    border-color: #5b4775;
+}
+
+.gd-review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.gd-review-user {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gd-review-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #57466f;
+    border-radius: 50%;
+    background: #302340;
+    color: #d4baff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.gd-review-user > div:last-child {
+    min-width: 0;
+}
+
+.gd-review-user h4 {
+    margin: 0 0 4px;
+    color: #eee7f8;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.gd-review-user > div:last-child > span {
+    color: #8f879b;
+    font-size: 11px;
+}
+
+.gd-review-rating {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.gd-review-rating .gd-star {
+    font-size: 13px;
+}
+
+.gd-review-rating > strong {
+    color: #f3c56f;
+    font-size: 13px;
+}
+
+.gd-review-title {
+    margin: 0 0 8px;
+    color: #e9e0f3;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.gd-review-comment {
+    margin: 0;
+    color: #aaa1b5;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.gd-review-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-top: 18px;
+    padding-top: 13px;
+    border-top: 1px solid #30283b;
+}
+
+.gd-review-footer > span:first-child {
+    color: #81798d;
+    font-size: 11px;
+}
+
+.gd-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #5fd49a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.gd-verified-badge span {
+    font-size: 13px;
+}
+
+.gd-no-reviews {
+    padding: 40px 20px;
+    border: 1px solid #342b40;
+    border-radius: 10px;
+    background: #191521;
+    text-align: center;
+}
+
+.gd-no-reviews h3 {
+    margin: 0 0 9px;
+    color: #e9e0f3;
+    font-size: 16px;
+}
+
+.gd-no-reviews p {
+    margin: 0;
+    color: #91889d;
+    font-size: 13px;
+}
+
+/* =========================================
+   SIMILAR GAMES
+========================================= */
+
+.gd-similar-section {
+    margin-top: 72px;
+}
+
+.gd-similar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.gd-similar-heading h2 {
+    margin: 0;
+}
+
+.gd-similar-heading a {
+    color: #b99bf0;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.gd-similar-heading a:hover {
+    color: #dfcfff;
+}
+
+.gd-similar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Equal-height cards: image on top, text below, price pinned to the bottom */
+.gd-similar-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #342b40;
+    border-radius: 10px;
+    background: #191521;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.gd-similar-card:hover {
+    transform: translateY(-5px);
+    border-color: #8063ad;
+}
+
+.gd-similar-image {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #282033;
+}
+
+.gd-similar-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gd-similar-card:hover .gd-similar-image img {
+    transform: scale(1.05);
+}
+
+.gd-similar-image > span {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: #4dd69a;
+    color: #10261c;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.gd-similar-info {
+    flex: 1;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.gd-similar-info h3 {
+    margin: 0 0 6px;
+    color: #eee7f8;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gd-similar-info p {
+    margin: 0 0 12px;
+    color: #92899e;
+    font-size: 12px;
+}
+
+.gd-similar-info strong {
+    margin-top: auto;
+    color: #d8c6f6;
+    font-size: 14px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.gd-footer {
+    border-top: 1px solid #30283b;
+    background: #0c0a12;
+}
+
+.gd-footer-inner {
+    width: 100%;
+    max-width: var(--stam-container-max, 1440px);
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin: 0 auto;
+    padding: 20px var(--stam-gutter, 5%);
+}
+
+.gd-footer-inner > span {
+    color: #777082;
+    font-size: 12px;
+}
+
+.gd-footer-inner > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.gd-footer-inner a {
+    color: #9a90a6;
+    font-size: 12px;
+    transition: color 0.2s ease;
+}
+
+.gd-footer-inner a:hover {
+    color: #c8afff;
+}
+
+/* =========================================
+   RESPONSIVE - LAPTOP / SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .gd-details-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 28px;
+    }
+
+    .gd-purchase-card {
+        padding: 16px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - TABLET AND BELOW
+   (navbar becomes 70px tall, purchase panel stacks above the details)
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .game-details-page {
+        --gd-nav-offset: 70px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .gd-details-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* Price and buy buttons come before the long description on small screens */
+    .gd-purchase-card {
+        position: static;
+        order: -1;
+    }
+
+    .gd-purchase-image {
+        max-width: 480px;
+    }
+
+    .gd-review-summary {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .gd-average-rating {
+        padding-bottom: 20px;
+        border-bottom: 1px solid #342b40;
+    }
+
+    .gd-similar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gd-reviews-section,
+    .gd-similar-section {
+        margin-top: 56px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .game-details-container {
+        padding-top: 22px;
+        padding-bottom: 56px;
+    }
+
+    .gd-breadcrumb {
+        gap: 6px 8px;
+        margin-bottom: 22px;
+        font-size: 11px;
+    }
+
+    .gd-meta {
+        gap: 16px 28px;
+    }
+
+    .gd-gallery-section {
+        margin-bottom: 32px;
+    }
+
+    .gd-gallery-main {
+        aspect-ratio: 4 / 3;
+    }
+
+    .gd-gallery-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+    }
+
+    .gd-gallery-arrow.previous {
+        left: 10px;
+    }
+
+    .gd-gallery-arrow.next {
+        right: 10px;
+    }
+
+    .gd-gallery-thumbnails button {
+        flex-basis: 100px;
+    }
+
+    .gd-purchase-image {
+        max-width: none;
+    }
+
+    .gd-section h2,
+    .gd-reviews-heading h2,
+    .gd-similar-heading h2 {
+        font-size: 20px;
+    }
+
+    .gd-review-summary {
+        padding: 20px 15px;
+    }
+
+    .gd-rating-row {
+        grid-template-columns: 36px minmax(0, 1fr) 38px;
+        gap: 8px;
+    }
+
+    .gd-review-card {
+        padding: 16px;
+    }
+
+    .gd-review-top {
+        flex-direction: column;
+    }
+
+    .gd-similar-grid {
+        gap: 12px;
+    }
+
+    .gd-similar-info {
+        padding: 12px;
+    }
+
+    .gd-footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .gd-similar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .game-details-spinner {
+        animation-duration: 2s;
+    }
+
+    .gd-similar-card,
+    .gd-similar-image img {
+        transition: none;
+    }
+}

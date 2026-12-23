@@ -1,15 +1,12 @@
 
 from rest_framework.permissions import BasePermission
+from rest_framework.exceptions import PermissionDenied
 
 from accounts.authentication import AdminPrincipal
+from accounts.utils.account_moderation import get_customer_suspension_message
 
 
 class IsCustomerAccountAllowed(BasePermission):
-    """
-    Denies deactivated accounts.
-    """
-
-    message = "Your account is currently deactivated."
 
     def has_permission(self, request, view):
 
@@ -18,19 +15,17 @@ class IsCustomerAccountAllowed(BasePermission):
         if not user or not user.is_authenticated:
             return False
 
-        if not user.is_active:
-            return False
+        state = getattr(user, "admin_account_state", None)
 
-        state = getattr(
-            user,
-            "admin_account_state",
-            None
-        )
+        if state and state.status == "deactivated":
 
-        return not (
-            state and
-            state.status == "deactivated"
-        )
+            suspension_data = get_customer_suspension_message(user)
+
+            raise PermissionDenied(
+                detail=suspension_data
+            )
+
+        return True
 
 
 class CanPurchaseOrReview(BasePermission):
@@ -50,11 +45,7 @@ class CanPurchaseOrReview(BasePermission):
         if not user.is_active:
             return False
 
-        state = getattr(
-            user,
-            "admin_account_state",
-            None
-        )
+        state = getattr(user, "admin_account_state", None)
 
         if state and state.status in [
             "restricted",

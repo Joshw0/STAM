@@ -1,0 +1,532 @@
+
+.stam-store-page {
+    min-height: 100vh;
+    background: #15121b;
+    color: #e7e0ed;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+.stam-store-container {
+    width: min(1152px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 32px 0 64px;
+}
+
+.store-promo {
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+    padding: 36px;
+    border: 1px solid #494454;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(21,18,27,.97), rgba(21,18,27,.78)),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?q=85&w=1600")
+        center/cover;
+}
+
+.store-promo-content {
+    max-width: 600px;
+}
+
+.store-promo-label {
+    display: inline-block;
+    padding: 6px 10px;
+    margin-bottom: 16px;
+    border-radius: 5px;
+    background: #806cb1;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.store-promo h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.store-promo p {
+    color: #cbc3d7;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.store-primary-button {
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: #806cb1;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.store-primary-button:hover {
+    background: #9883cc;
+}
+
+.store-heading {
+    margin: 42px 0 28px;
+}
+
+.store-heading-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.store-heading h1 {
+    margin: 0 0 7px;
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+}
+
+.store-heading p {
+    color: #aaa2b5;
+    font-size: 14px;
+    margin: 0;
+}
+
+.store-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.store-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.store-sort label {
+    color: #aaa2b5;
+    font-size: 12px;
+}
+
+.store-sort select,
+.store-filter-group select,
+.store-filter-group input {
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #494454;
+    border-radius: 6px;
+    background: #1d1a23;
+    color: #e7e0ed;
+    font-size: 13px;
+    outline: none;
+}
+
+.store-sort select:focus,
+.store-filter-group select:focus,
+.store-filter-group input:focus,
+.store-search input:focus {
+    border-color: #b5a0e9;
+}
+
+.store-search {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    border: 1px solid #494454;
+    border-radius: 7px;
+    background: #1d1a23;
+}
+
+.store-search span {
+    color: #958ea0;
+    font-size: 25px;
+}
+
+.store-search input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #e7e0ed;
+    font-size: 14px;
+}
+
+.store-search input::placeholder {
+    color: #958ea0;
+}
+
+.store-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.store-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid #494454;
+    border-radius: 12px;
+    background: #1d1a23;
+}
+
+.store-sidebar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #494454;
+}
+
+.store-sidebar-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.store-sidebar-heading button {
+    border: 0;
+    background: none;
+    color: #b5a0e9;
+    font-size: 12px;
+}
+
+.store-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.store-filter-group h4 {
+    margin: 0;
+    color: #e7e0ed;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.store-filter-group select {
+    width: 100%;
+}
+
+.store-price-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.store-price-inputs input {
+    width: 100%;
+}
+
+.store-clear-button {
+    padding: 10px;
+    border: 1px solid #494454;
+    border-radius: 6px;
+    background: transparent;
+    color: #b5a0e9;
+    font-size: 13px;
+}
+
+.store-results {
+    min-width: 0;
+}
+
+.store-game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.store-game-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #494454;
+    border-radius: 12px;
+    background: #1d1a23;
+    cursor: pointer;
+    transition: transform .2s, border-color .2s;
+}
+
+.store-game-card:hover {
+    transform: translateY(-4px);
+    border-color: #806cb1;
+}
+
+.store-game-image {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: #211e27;
+}
+
+.store-game-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s;
+}
+
+.store-game-card:hover .store-game-image img {
+    transform: scale(1.04);
+}
+
+.store-discount {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #15803d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.store-game-info {
+    padding: 17px;
+}
+
+.store-game-category {
+    margin-bottom: 7px;
+    color: #b5a0e9;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.store-game-info h3 {
+    margin: 0 0 8px;
+    color: #f5efff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.store-game-description {
+    display: -webkit-box;
+    min-height: 40px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: #aaa2b5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.store-game-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 13px 0 17px;
+}
+
+.store-game-genres span {
+    padding: 5px 8px;
+    border: 1px solid #494454;
+    border-radius: 4px;
+    color: #cbc3d7;
+    font-size: 10px;
+}
+
+.store-game-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 13px;
+    border-top: 1px solid #37333d;
+}
+
+.store-game-price {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.store-game-price del {
+    color: #958ea0;
+    font-size: 11px;
+}
+
+.store-game-price strong {
+    color: #fff;
+    font-size: 16px;
+}
+
+.store-game-bottom button {
+    padding: 8px 12px;
+    border: 1px solid #806cb1;
+    border-radius: 5px;
+    background: transparent;
+    color: #d6c7ff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.store-game-bottom button:hover {
+    background: #806cb1;
+    color: #fff;
+}
+
+.store-message,
+.store-empty {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 30px;
+    border: 1px solid #494454;
+    border-radius: 12px;
+    background: #1d1a23;
+    text-align: center;
+}
+
+.store-empty h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.store-empty p,
+.store-message p {
+    max-width: 420px;
+    color: #aaa2b5;
+    font-size: 14px;
+}
+
+.store-empty-icon {
+    color: #958ea0;
+    font-size: 48px;
+}
+
+.store-error button {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 5px;
+    background: #806cb1;
+    color: #fff;
+}
+
+.store-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #494454;
+    border-top-color: #b5a0e9;
+    border-radius: 50%;
+    animation: store-spin .8s linear infinite;
+}
+
+@keyframes store-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.store-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #494454;
+}
+
+.store-pagination button {
+    padding: 9px 14px;
+    border: 1px solid #494454;
+    border-radius: 6px;
+    background: #1d1a23;
+    color: #e7e0ed;
+    font-size: 13px;
+}
+
+.store-pagination button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.store-pagination span {
+    color: #aaa2b5;
+    font-size: 13px;
+}
+
+.store-filter-toggle {
+    display: none;
+    padding: 9px 12px;
+    border: 1px solid #494454;
+    border-radius: 6px;
+    background: #1d1a23;
+    color: #e7e0ed;
+}
+
+@media (max-width: 900px) {
+    .store-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .store-sidebar {
+        display: none;
+    }
+
+    .store-sidebar.store-sidebar-open {
+        display: flex;
+    }
+
+    .store-filter-toggle {
+        display: inline-block;
+    }
+}
+
+@media (max-width: 600px) {
+    .stam-store-container {
+        width: min(100% - 28px, 1152px);
+        padding-top: 18px;
+    }
+
+    .store-promo {
+        min-height: 250px;
+        padding: 22px;
+    }
+
+    .store-heading-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .store-heading-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .store-sort {
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    .store-sort select {
+        max-width: 165px;
+    }
+
+    .store-game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .store-game-image {
+        height: 210px;
+    }
+
+    .store-pagination {
+        flex-wrap: wrap;
+    }
+}

@@ -17,7 +17,7 @@ import "./CustomerNavbar.css";
 
 /* Single source of truth for the main links (desktop + mobile) */
 const NAV_LINKS = [
-    { to: "/home", label: "Home", end: true },
+    { to: "/", label: "Home", end: true },
     { to: "/store", label: "Store" },
     { to: "/categories", label: "Categories" },
     { to: "/wishlist", label: "Wishlist" },
@@ -109,6 +109,8 @@ function CustomerNavbar() {
             sessionStorage.removeItem("user_token");
             sessionStorage.removeItem("customer");
 
+            window.dispatchEvent(new Event("customerAuthChanged"));
+
             navigate("/", { replace: true });
         }
     };
@@ -129,7 +131,7 @@ function CustomerNavbar() {
 
                 {/* Logo */}
                 <Link
-                    to="/home"
+                    to="/"
                     className="stam-logo"
                     onClick={closeMenu}
                     aria-label="STAM home"

@@ -53,6 +53,9 @@ function Login() {
                 }
             );
 
+            sessionStorage.removeItem("account_suspended");
+            sessionStorage.removeItem("account_suspended_info");
+
             localStorage.setItem(
                 "user_token",
                 response.data.token
@@ -63,7 +66,8 @@ function Login() {
                 JSON.stringify(response.data.user)
             );
 
-            navigate("/home", { replace: true });
+            window.dispatchEvent(new Event("customerAuthChanged"));
+            navigate("/", { replace: true });
 
         } catch (err) {
 

@@ -1,5 +1,5 @@
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -20,6 +20,8 @@ function ManageGames() {
     const [error, setError] = useState("");
 
     const [search, setSearch] = useState("");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
+
     const [category, setCategory] = useState("");
     const [gameStatus, setGameStatus] = useState("");
 
@@ -31,72 +33,114 @@ function ManageGames() {
 
     const [actionLoading, setActionLoading] = useState(null);
 
+    // Prevent older API responses from overwriting newer results
+    const requestIdRef = useRef(0);
+
+    // Search debounce - 700ms
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(search.trim());
+        }, 700);
+
+        return () => clearTimeout(timer);
+
+    }, [search]);
+
+    // Load games
     const loadGames = useCallback(async () => {
+
+        const requestId = ++requestIdRef.current;
+
         try {
             setLoading(true);
             setError("");
 
             const response = await getGames({
-                search: search.trim(),
+                search: debouncedSearch,
                 category,
                 status: gameStatus,
                 page,
             });
+
+            if (requestId !== requestIdRef.current) return;
 
             const result = response.data;
             const payload = result.results;
 
             setGames(payload.games || []);
             setTotalGames(result.count || 0);
+
             setTotalPages(
                 Math.max(1, Math.ceil((result.count || 0) / 10))
             );
 
         } catch (err) {
+
+            if (requestId !== requestIdRef.current) return;
+
+            console.error("Game loading error:", err);
+
             setError(
                 err.response?.data?.message ||
                 "Unable to load games."
             );
+
+            setGames([]);
+            setTotalGames(0);
+            setTotalPages(1);
+
         } finally {
-            setLoading(false);
+
+            if (requestId === requestIdRef.current) {
+                setLoading(false);
+            }
+
         }
-    }, [search, category, gameStatus, page]);
 
-            const loadCategories = async () => {
-                try {
-                    const response = await getGameFormOptions();
+    }, [debouncedSearch, category, gameStatus, page]);
 
-                    setCategories(
-                        response.data.data.categories || []
-                    );
-                } catch (err) {
-                    console.error("Unable to load categories", err);
-                }
-            };
+    // Load categories
+    const loadCategories = async () => {
+        try {
+            const response = await getGameFormOptions();
+
+            setCategories(
+                response.data.data.categories || []
+            );
+
+        } catch (err) {
+            console.error("Unable to load categories", err);
+        }
+    };
 
     useEffect(() => {
         loadCategories();
     }, []);
 
+    // Fetch games whenever filters or page changes
     useEffect(() => {
         loadGames();
     }, [loadGames]);
 
+    // Search handler
     const handleSearch = (e) => {
         setSearch(e.target.value);
         setPage(1);
     };
 
+    // Category handler
     const handleCategory = (e) => {
         setCategory(e.target.value);
         setPage(1);
     };
 
+    // Status handler
     const handleStatus = (e) => {
         setGameStatus(e.target.value);
         setPage(1);
     };
 
+    // Visibility handler
     const handleVisibility = async (game) => {
 
         const newStatus =
@@ -125,6 +169,7 @@ function ManageGames() {
         }
     };
 
+    // Delete handler
     const handleDelete = async (game) => {
 
         const confirmed = window.confirm(
@@ -154,6 +199,27 @@ function ManageGames() {
         }
     };
 
+    // Image URL handler
+    const getGameImage = (game) => {
+        const image = game?.cover_image;
+
+        if (!image) return "";
+
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://")
+        ) {
+            return image;
+        }
+
+        const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
+        return new URL(
+            image.startsWith("/") ? image : `/${image}`,
+            apiBaseUrl
+        ).href;
+    };
+
     const formatPrice = (price) => {
         return `$${Number(price || 0).toFixed(2)}`;
     };
@@ -178,6 +244,7 @@ function ManageGames() {
             </div>
 
             <div className="manage-games-stats">
+
                 <div className="game-stat-card">
                     <span>Total Games</span>
                     <h2>{totalGames}</h2>
@@ -196,6 +263,7 @@ function ManageGames() {
                         {games.filter(game => game.status === "draft").length}
                     </h2>
                 </div>
+
             </div>
 
             <div className="manage-games-toolbar">
@@ -269,10 +337,13 @@ function ManageGames() {
                                     <td>
                                         <div className="manage-game-info">
 
-                                            {game.cover_image ? (
+                                            {getGameImage(game) ? (
                                                 <img
-                                                    src={game.cover_image}
+                                                    src={getGameImage(game)}
                                                     alt={game.title}
+                                                    onError={(e) => {
+                                                        e.currentTarget.style.display = "none";
+                                                    }}
                                                 />
                                             ) : (
                                                 <div className="game-image-placeholder">

@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { Link } from "react-router-dom";
 
@@ -37,8 +37,12 @@ function Customers() {
     const [totalCount, setTotalCount] = useState(0);
 
     const [search, setSearch] = useState("");
-
     const [email, setEmail] = useState("");
+
+    const [debouncedSearch, setDebouncedSearch] = useState("");
+    const [debouncedEmail, setDebouncedEmail] = useState("");
+
+    const requestIdRef = useRef(0);
 
     const [accountStatus, setAccountStatus] = useState("all");
 
@@ -62,83 +66,82 @@ function Customers() {
     };
 
 
-    const fetchCustomers = async (currentPage = page) => {
+const fetchCustomers = async (
+    currentPage = page,
+    searchValue = debouncedSearch,
+    emailValue = debouncedEmail
+) => {
+    const requestId = ++requestIdRef.current;
 
-        try {
+    try {
+        setLoading(true);
+        setError("");
 
-            setLoading(true);
+        const response = await adminCustomerApi.getCustomers({
+            page: currentPage,
+            page_size: 10,
+            search: searchValue,
+            email: emailValue,
+            status: accountStatus,
+            registration,
+        });
 
-            setError("");
+        if (requestId !== requestIdRef.current) return;
 
-            const response = await adminCustomerApi.getCustomers({
+        const result = response.data.results;
 
-                page: currentPage,
+        setCustomers(result.customers || []);
+        setTotalCount(response.data.count || 0);
 
-                page_size: 10,
+        setTotalPages(
+            Math.max(
+                1,
+                Math.ceil((response.data.count || 0) / 10)
+            )
+        );
 
-                search,
+    } catch (err) {
+        if (requestId !== requestIdRef.current) return;
 
-                email,
+        console.error("Customer fetch error:", err);
 
-                status: accountStatus,
+        setError(
+            err.response?.data?.detail ||
+            "Unable to load customers."
+        );
 
-                registration
+        setCustomers([]);
+        setTotalCount(0);
+        setTotalPages(1);
 
-            });
-
-            const result = response.data.results;
-
-            setCustomers(result.customers || []);
-
-            setTotalCount(response.data.count || 0);
-
-            setTotalPages(
-                Math.max(
-                    1,
-                    Math.ceil((response.data.count || 0) / 10)
-                )
-            );
-
-        } catch (err) {
-
-            setError(
-                err.response?.data?.detail ||
-                "Unable to load customers."
-            );
-
-        } finally {
-
+    } finally {
+        if (requestId === requestIdRef.current) {
             setLoading(false);
-
         }
+    }
+};
 
-    };
+useEffect(() => {
+    const timer = setTimeout(() => {
+        setDebouncedSearch(search.trim());
+        setDebouncedEmail(email.trim());
+    }, 700);
+
+    return () => clearTimeout(timer);
+
+}, [search, email]);
 
 
-    useEffect(() => {
+useEffect(() => {
+    fetchCustomers(page, debouncedSearch, debouncedEmail);
 
-        fetchStats();
-
-    }, []);
-
-
-    useEffect(() => {
-
-        const timer = setTimeout(() => {
-
-            fetchCustomers(page);
-
-        }, 350);
-
-        return () => clearTimeout(timer);
-
-    }, [
-        page,
-        search,
-        email,
-        accountStatus,
-        registration
-    ]);
+}, [
+    page,
+    debouncedSearch,
+    debouncedEmail,
+    accountStatus,
+    registration
+]);
 
 
     const resetFilters = () => {
